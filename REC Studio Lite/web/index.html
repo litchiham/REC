@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REC Studio Lite · PPT 提取</title>
+  <style>
+    :root {
+      --bg: #f6f7fc;
+      --panel: #ffffff;
+      --line: #e4e8f2;
+      --text: #1e2433;
+      --muted: #737b8f;
+      --accent: #3f6df6;
+      --accent-soft: #eef2ff;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(35,52,100,.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #f4f7ff 0%, #f8f5ff 52%, #f4f9ff 100%);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 7px 12px; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: linear-gradient(135deg, #3f6df6, #6d5dfc); color: #fff; border-color: transparent; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); width: 100%; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    header .muted { font-size: 12px; }
+    main { max-width: 1320px; margin: 20px auto; padding: 0 20px 40px; display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+    .muted { color: var(--muted); }
+    .panel { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .side { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 110px); position: sticky; top: 86px; }
+    .course-list { display: flex; flex-direction: column; gap: 6px; overflow: auto; flex: 1; }
+    .course { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 9px 11px; gap: 2px; width: 100%; background: var(--panel); }
+    .course.active { border-color: var(--accent); background: var(--accent-soft); }
+    .course strong { font-size: 14px; }
+    .course span { font-size: 12px; color: var(--muted); }
+    .main-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .course-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .course-head h2 { margin: 0; font-size: 18px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .lecture-list { display: flex; flex-direction: column; gap: 6px; max-height: 45vh; overflow: auto; }
+    .lecture { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+    .lecture.active { border-color: var(--accent); background: var(--accent-soft); }
+    .lecture input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); }
+    .lecture-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; cursor: pointer; }
+    .lecture-main strong { font-size: 13px; }
+    .lecture-main span { font-size: 12px; color: var(--muted); }
+    .tag { font-size: 11px; padding: 1px 7px; border-radius: 9px; background: #eef2ff; color: #3f6df6; white-space: nowrap; }
+    .tag.done { background: #dcfce7; color: #166534; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+    .slide { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .slide img { width: 100%; border-radius: 6px; display: block; }
+    .slide span { font-size: 11px; color: var(--muted); }
+    .progress { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .bar { height: 8px; border-radius: 6px; background: #e8ecf6; overflow: hidden; margin-top: 6px; }
+    .bar > div { height: 100%; background: linear-gradient(135deg, #3f6df6, #6d5dfc); transition: width .2s; }
+    .error { color: #dc2626; font-size: 13px; margin-top: 6px; }
+    .empty { color: var(--muted); text-align: center; padding: 30px 10px; }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>REC Studio Lite</h1>
+    <div class="muted">浏览全部课程 · 提取 PPT · 导出 PPT</div>
+  </div>
+  <div class="muted" id="status">加载中…</div>
+</header>
+<main>
+  <aside class="panel side">
+    <div style="display:flex;gap:8px">
+      <input id="query" placeholder="课程名、教师、课程号" autofocus>
+      <button class="primary" id="searchBtn">搜索</button>
+    </div>
+    <div class="muted" id="count"></div>
+    <div class="course-list" id="courseList"></div>
+    <button id="moreBtn" style="display:none">加载更多</button>
+  </aside>
+
+  <section class="main-col">
+    <div class="panel" id="coursePanel">
+      <div class="empty">从左侧选择一门课程。</div>
+    </div>
+    <div class="panel" id="lecturePanel" style="display:none">
+      <div class="course-head">
+        <div>
+          <h2 id="lectureTitle"></h2>
+          <div class="muted" id="lectureMeta"></div>
+        </div>
+        <span class="tag" id="lectureTag"></span>
+      </div>
+      <div id="slideArea"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { query: "", offset: 0, total: 0, courses: [], course: null, lectures: [], selected: new Set(), lecture: null, taskId: null, timer: null };
+
+async function api(url, options) {
+  const res = await fetch(url, options);
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* ignore */ }
+  if (!res.ok) throw new Error((data && (data.error || data.detail)) || text || `HTTP ${res.status}`);
+  return data;
+}
+
+function fmtDuration(v) {
+  if (v === null || v === undefined) return "—";
+  const n = Math.round(v); const h = Math.floor(n / 3600); const m = Math.floor((n % 3600) / 60); const s = n % 60;
+  return (h ? `${h}:` : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+async function search(reset = true) {
+  if (reset) { state.offset = 0; state.courses = []; }
+  $("status").textContent = "加载中…";
+  try {
+    const data = await api(`/api/catalog/courses?q=${encodeURIComponent(state.query)}&limit=40&offset=${state.offset}`);
+    state.total = data.total;
+    state.courses = reset ? data.items : [...state.courses, ...data.items];
+    state.offset = state.courses.length;
+    renderCourses();
+    $("status").textContent = "就绪";
+  } catch (err) {
+    $("status").textContent = "失败";
+    $("courseList").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function renderCourses() {
+  $("count").textContent = `共 ${state.total} 门课程`;
+  $("moreBtn").style.display = state.courses.length < state.total ? "" : "none";
+  $("courseList").innerHTML = state.courses.map((c) => `
+    <button class="course ${state.course && state.course.course_id === c.course_id ? "active" : ""}" data-id="${c.course_id}">
+      <strong>${escapeHtml(c.course_title || c.course_id)}</strong>
+      <span>${escapeHtml(c.lecturers || "未知教师")} · 回放 ${c.autumn_playback_count} 讲</span>
+      <span>课程号 ${c.course_id}</span>
+    </button>`).join("");
+  $("courseList").querySelectorAll(".course").forEach((btn) => {
+    btn.onclick = () => openCourse(btn.dataset.id);
+  });
+}
+
+async function openCourse(courseId) {
+  try {
+    const data = await api(`/api/catalog/courses/${encodeURIComponent(courseId)}`);
+    state.course = data.course;
+    state.lectures = data.lectures;
+    state.selected = new Set();
+    state.lecture = null;
+    $("lecturePanel").style.display = "none";
+    renderCourses();
+    renderCourse();
+  } catch (err) {
+    $("coursePanel").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function renderCourse() {
+  const c = state.course;
+  const playable = state.lectures.filter((l) => l.playback);
+  const extracted = playable.filter((l) => l.extracted).length;
+  $("coursePanel").innerHTML = `
+    <div class="course-head">
+      <div>
+        <h2>${escapeHtml(c.course_title || c.course_id)}</h2>
+        <div class="muted">${escapeHtml(c.lecturers || "未知教师")} · 共 ${state.lectures.length} 讲 · 有回放 ${playable.length} 讲 · 已提取 PPT ${extracted} 讲</div>
+      </div>
+    </div>
+    <div class="toolbar" style="margin-top:12px">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px">
+        <input type="checkbox" id="selectAll" style="width:16px;height:16px"> 全选有回放
+      </label>
+      <span class="muted">已选 <b id="selCount">0</b> 讲</span>
+      <button class="primary" id="extractBtn">提取所选 PPT</button>
+      <button id="exportBtn">导出所选 PPT</button>
+    </div>
+    <div class="progress" id="taskLine" style="display:none"></div>
+    <div class="lecture-list" id="lectureList" style="margin-top:12px"></div>`;
+  $("lectureList").innerHTML = state.lectures.map((l) => {
+    const status = !l.playback || !l.url ? "无回放" : l.extracted ? `已提取 ${l.slides_count} 张` : "未提取";
+    return `
+      <div class="lecture ${state.lecture && state.lecture.sub_id === l.sub_id ? "active" : ""}" data-id="${l.sub_id}">
+        <input type="checkbox" data-check="${l.sub_id}" ${l.playback && l.url ? "" : "disabled"} ${state.selected.has(l.sub_id) ? "checked" : ""}>
+        <div class="lecture-main" data-pick="${l.sub_id}">
+          <strong>${escapeHtml(l.title || l.sub_id)}</strong>
+          <span>${escapeHtml(l.date || "—")} · ${fmtDuration(l.duration)} · ${status}</span>
+        </div>
+        <span class="tag ${l.extracted ? "done" : ""}">${l.extracted ? "已提取" : l.playback ? "可提取" : "无回放"}</span>
+      </div>`;
+  }).join("");
+  $("lectureList").querySelectorAll("input[data-check]").forEach((el) => {
+    el.onchange = () => { el.checked ? state.selected.add(el.dataset.check) : state.selected.delete(el.dataset.check); syncSelection(); };
+  });
+  $("lectureList").querySelectorAll("[data-pick]").forEach((el) => {
+    el.onclick = () => openLecture(el.dataset.pick);
+  });
+  $("selectAll").onchange = () => {
+    if ($("selectAll").checked) state.selected = new Set(playable.map((l) => l.sub_id));
+    else state.selected = new Set();
+    renderCourse();
+  };
+  $("extractBtn").onclick = extractSelected;
+  $("exportBtn").onclick = exportSelected;
+  syncSelection();
+}
+
+function syncSelection() {
+  const count = $("selCount"); if (count) count.textContent = String(state.selected.size);
+  const all = $("selectAll");
+  const playable = state.lectures.filter((l) => l.playback);
+  if (all) all.checked = playable.length > 0 && state.selected.size === playable.length;
+}
+
+async function openLecture(subId) {
+  const lecture = state.lectures.find((l) => l.sub_id === subId);
+  if (!lecture) return;
+  state.lecture = lecture;
+  renderCourse();
+  const info = await api(`/api/lecture/${encodeURIComponent(lecture.course_id)}/${encodeURIComponent(subId)}`);
+  $("lecturePanel").style.display = "";
+  $("lectureTitle").textContent = lecture.title || subId;
+  $("lectureMeta").textContent = `${lecture.date || "—"} · ${fmtDuration(lecture.duration)} · ${lecture.playback ? "有回放" : "无回放"}`;
+  $("lectureTag").textContent = info.extracted ? `已提取 ${info.count} 张` : "未提取";
+  $("lectureTag").className = "tag" + (info.extracted ? " done" : "");
+  if (!info.extracted) {
+    $("slideArea").innerHTML = `<div class="empty">该讲次尚未提取 PPT。勾选后点击“提取所选 PPT”。</div>`;
+    return;
+  }
+  $("slideArea").innerHTML = `<div class="grid">${info.slides.map((s) => `
+    <div class="slide">
+      <img loading="lazy" src="/api/slides/${encodeURIComponent(lecture.course_id)}/${encodeURIComponent(subId)}/${s.file}">
+      <span>${s.id} · ${fmtDuration(s.start)} - ${fmtDuration(s.end)}</span>
+    </div>`).join("")}</div>`;
+}
+
+async function extractSelected() {
+  if (!state.course || state.selected.size === 0) return;
+  const items = state.lectures.filter((l) => state.selected.has(l.sub_id)).map((l) => ({ course_id: l.course_id, sub_id: l.sub_id }));
+  const btn = $("extractBtn"); btn.disabled = true;
+  try {
+    const data = await api("/api/extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
+    state.taskId = data.task_id;
+    pollTask();
+  } catch (err) {
+    btn.disabled = false;
+    $("taskLine").style.display = ""; $("taskLine").textContent = err.message;
+  }
+}
+
+function pollTask() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = setInterval(async () => {
+    if (!state.taskId) return;
+    try {
+      const task = await api(`/api/tasks/${state.taskId}`);
+      const line = $("taskLine"); if (!line) return;
+      line.style.display = "";
+      line.innerHTML = `${escapeHtml(task.detail || "处理中")} · ${Math.round(task.percent || 0)}%
+        <div class="bar"><div style="width:${task.percent || 0}%"></div></div>
+        ${task.status === "failed" ? `<div class="error">${escapeHtml(task.error || "")}</div>` : ""}`;
+      if (["complete", "partial"].includes(task.status)) {
+        clearInterval(state.timer); state.timer = null;
+        if (state.course) {
+          const data = await api(`/api/catalog/courses/${encodeURIComponent(state.course.course_id)}`);
+          state.lectures = data.lectures;
+          renderCourse();
+          if (state.lecture) await openLecture(state.lecture.sub_id);
+        }
+      }
+    } catch (err) {
+      clearInterval(state.timer); state.timer = null;
+    }
+  }, 1000);
+}
+
+async function exportSelected() {
+  if (!state.course || state.selected.size === 0) return;
+  const items = state.lectures.filter((l) => state.selected.has(l.sub_id)).map((l) => ({ course_id: l.course_id, sub_id: l.sub_id }));
+  const extracted = items.filter((item) => {
+    const l = state.lectures.find((x) => x.sub_id === item.sub_id);
+    return l && l.extracted;
+  });
+  if (extracted.length === 0) {
+    alert("所选讲次尚未提取 PPT，请先提取。");
+    return;
+  }
+  const res = await fetch("/api/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: extracted }) });
+  if (!res.ok) { alert("导出失败"); return; }
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "rec_lite_ppt.zip";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$("searchBtn").onclick = () => { state.query = $("query").value.trim(); search(true); };
+$("query").onkeydown = (e) => { if (e.key === "Enter") { state.query = $("query").value.trim(); search(true); } };
+$("moreBtn").onclick = () => search(false);
+search(true);
+</script>
+</body>
+</html>

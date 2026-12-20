@@ -1,0 +1,30 @@
+# 凭据与本地配置
+抓包/
+tmp-test-keys.md
+tmp-test-keys*.md
+cookies.txt
+*.cookie
+spoc.config.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+
+# 数据与下载残留
+data/
+*.part
+*.tmp-*
+
+# 前端
+web/node_modules/
+
+# 编辑器
+.vscode/
+.idea/

@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "data": {
+    "course_title": "测试课程",
+    "content": {
+      "save_playback": {
+        "contents": "https://resource.example.test/teacher.mp4"
+      }
+    },
+    "video_list": [
+      {
+        "preview_url": "https://resource.example.test/ppt.mp4",
+        "thumb": "https://resource.example.test/ppt.jpg"
+      },
+      {
+        "preview_url": "https://resource.example.test/teacher.mp4",
+        "thumb": "https://resource.example.test/teacher.jpg"
+      }
+    ],
+    "segment_video_list": [
+      {
+        "teacher_list": {
+          "preview_url": "https://resource.example.test/teacher.mp4",
+          "thumb": "https://resource.example.test/teacher.jpg"
+        },
+        "ppt_list": {
+          "preview_url": "https://resource.example.test/ppt.mp4",
+          "thumb": "https://resource.example.test/ppt.jpg"
+        }
+      }
+    ],
+    "playurl": ["https://resource.example.test/teacher.mp4"]
+  }
+}

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buaa-spec-rec"
+version = "0.2.0"
+description = "BUAA-spec-REC — 本地化课程录播处理与教案生成"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "numpy>=1.24",
+  "pillow>=10.0",
+  "markdown>=3.5",
+  # SPOC 接口要求 AES-CBC 加密的 param；仅用于复现前端协议。
+  "cryptography>=41.0",
+  # 多模态转录修复：简繁转换。
+  "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+asr = ["faster-whisper>=1.0"]
+asr-funasr = ["funasr>=1.1"]
+
+[project.scripts]
+buaa-rec = "buaa_rec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REC Library · 在线课程视频</title>
+  <style>
+    :root { color-scheme: light dark; --accent:#4f46e5; }
+    body { margin:0; font-family:"Microsoft YaHei",system-ui,sans-serif; background:#0f172a; color:#e5e7eb; }
+    header { padding:14px 20px; background:#111827; border-bottom:1px solid #1f2937; }
+    h1 { font-size:16px; margin:0 0 4px; }
+    .meta { color:#9ca3af; font-size:13px; }
+    main { max-width:1100px; margin:0 auto; padding:18px; }
+    video { width:100%; max-height:70vh; background:#000; border-radius:12px; }
+    .bar { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+    input[type=range] { flex:1; min-width:220px; accent-color:var(--accent); }
+    button, a { color:#c7d2fe; background:#1e1b4b; border:1px solid #3730a3; border-radius:8px; padding:7px 11px; text-decoration:none; cursor:pointer; }
+    .time { font-variant-numeric:tabular-nums; color:#cbd5e1; font-size:13px; }
+    #status { margin-top:10px; font-size:13px; color:#9ca3af; white-space:pre-wrap; }
+    .error { color:#fca5a5; }
+  </style>
+</head>
+<body>
+<header>
+  <h1 id="title">REC Library · 在线课程视频</h1>
+  <div class="meta" id="subtitle">正在读取本地课程信息…</div>
+</header>
+<main>
+  <video id="video" controls preload="metadata" playsinline></video>
+  <div class="bar">
+    <span class="time" id="clock">--:-- / --:--</span>
+    <input id="seek" type="range" min="0" max="0" step="1" value="0">
+    <button id="jump">跳转</button>
+    <a id="source" href="#" target="_blank" rel="noreferrer">打开在线源</a>
+  </div>
+  <div id="status">加载中…</div>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const course = q.get("course") || "";
+const lecture = q.get("lecture") || "";
+const target = Number(q.get("t") || "0");
+const video = document.getElementById("video");
+const seek = document.getElementById("seek");
+const clock = document.getElementById("clock");
+const status = document.getElementById("status");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const source = document.getElementById("source");
+let duration = 0;
+
+function fmt(n) {
+  if (!Number.isFinite(n)) return "--:--";
+  n = Math.max(0, Math.floor(n));
+  const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+  return (h ? String(h).padStart(2,"0") + ":" : "") + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+function updateClock() {
+  clock.textContent = fmt(video.currentTime) + " / " + fmt(duration);
+  if (duration > 0) seek.value = String(Math.min(duration, video.currentTime));
+}
+function fail(message) {
+  status.className = "error";
+  status.textContent = message;
+}
+async function main() {
+  if (!course || !lecture) return fail("缺少 course / lecture 参数");
+  const response = await fetch(`/api/stream?course=${encodeURIComponent(course)}&lecture=${encodeURIComponent(lecture)}`);
+  if (!response.ok) return fail("读取本地课程信息失败：" + await response.text());
+  const info = await response.json();
+  title.textContent = info.course_title || "REC Library · 在线课程视频";
+  subtitle.textContent = `${info.title || info.lecture}（${info.course}/${info.lecture}）`;
+  source.href = info.url;
+  status.textContent = "正在连接在线视频…";
+  video.src = info.url;
+  video.addEventListener("loadedmetadata", () => {
+    duration = video.duration || 0;
+    seek.max = String(duration);
+    if (target > 0) {
+      const start = Math.min(target, Math.max(0, duration - 0.5));
+      video.currentTime = start;
+      status.textContent = `已定位到 ${fmt(start)}，浏览器使用 Range 流式加载。`;
+    } else {
+      status.textContent = "在线视频已就绪。";
+    }
+    updateClock();
+    video.play().catch(() => {});
+  }, { once: true });
+  video.addEventListener("timeupdate", updateClock);
+  video.addEventListener("error", () => fail("视频加载失败：" + (video.error?.message || "未知错误")));
+  seek.addEventListener("input", () => { if (duration) video.currentTime = Number(seek.value); });
+  document.getElementById("jump").addEventListener("click", () => {
+    const t = Number(seek.value || 0);
+    if (duration) { video.currentTime = t; video.play().catch(() => {}); }
+  });
+}
+main().catch(err => fail("初始化失败：" + err.message));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "result": {
+    "code": 0,
+    "msg": "ok",
+    "data": [
+      {
+        "sub_id": "1001",
+        "title": "第一讲 绪论",
+        "start_at": "2026-09-10 08:00:00",
+        "pic": "https://resource.example.test/thumb/1001.jpg",
+        "content": "{\"save_playback\":{\"contents\":\"https://resource.example.test/play/2/firm_files/teache2026/video/2026-09-10/AAA_1920_1080.mp4\",\"contents_duration\":5400},\"playback\":{\"url\":\"https://resource.example.test/play/2/firm_files/teache2026/video/2026-09-10/AAA_1920_1080.mp4\"}}"
+      },
+      {
+        "sub_id": "1002",
+        "title": "第二讲 线性表",
+        "start_at": "2026-09-17 08:00:00",
+        "content": "{\"playback\":{\"url\":\"https://resource.example.test/play/2/firm_files/teache2026/video/2026-09-17/BBB_1920_1080.mp4\"}}"
+      },
+      {
+        "sub_id": "1003",
+        "title": "第三讲 坏数据",
+        "content": "not-json"
+      }
+    ]
+  }
+}

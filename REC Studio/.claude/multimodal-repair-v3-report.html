@@ -1,0 +1,1483 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>多模态修复 v3 · 154794/6025938</title>
+<style>
+body{font-family:"Microsoft YaHei",system-ui,sans-serif;margin:24px;background:#f6f7fb;color:#222}
+h1{font-size:20px} .meta{color:#666;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}
+th,td{border-bottom:1px solid #e5e7eb;padding:8px;vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:#eef2ff;z-index:1}
+tr.changed{background:#fff7ed} td.raw{color:#777;max-width:28%} td.fixed{max-width:30%} td.board{color:#555;max-width:22%}
+.badge{display:inline-block;padding:1px 6px;border-radius:9px;background:#fde68a;color:#92400e;font-size:11px}
+.badge.board{background:#bfdbfe;color:#1e40af} .badge.infer{background:#ddd6fe;color:#5b21b6}
+label{font-size:13px} a{color:#2563eb}
+</style></head><body><h1>多模态修复 v3（并行）</h1>
+<div class="meta">154794 / 6025938 · 304 段 · 投影帧 95 ·
+改动 227 · 投影来源 109 · 推理来源 65 ·
+不确定 174 · 确定 130 · 耗时 19.8s ·
+tokens 80965 · workers 8</div>
+<label><input type="checkbox" id="onlyChanged"> 只看有改动</label>
+<table><thead><tr><th>#</th><th>时间</th><th>原始 ASR</th><th>修复 v3</th><th>状态</th><th>投影原文</th></tr></thead>
+<tbody id="rows"><tr class="changed" data-changed="1" data-source="board"><td>0</td><td>131.5s</td><td class="raw">好,我們來看我上午學的4P和LG在一個圓環域R1乘以G計劃。</td><td class="fixed">好，我们来看，设 f(z) 在圆环域 R₁ &lt; |z - z₀| &lt; R₂ 内处处解析。 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1 &lt; |z - z_0| &lt; R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n,$$
+其中 $$c_n = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} d\zeta$$ 为洛朗系数.
+$(n = 0, \pm 1, \pm 2, \cdots)$
+$C$ 为圆环域内绕 $z_0$ 的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>1</td><td>145.1s</td><td class="raw">那麼,在這個圓環域內可展開成一個雙邊壁。</td><td class="fixed">那么 f(z) 在 D 内可展开成洛朗级数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1 &lt; |z - z_0| &lt; R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n,$$
+其中 $$c_n = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} d\zeta$$ 为洛朗系数.
+$(n = 0, \pm 1, \pm 2, \cdots)$
+$C$ 为圆环域内绕 $z_0$ 的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>2</td><td>150.8s</td><td class="raw">FG是Sigma分的副物種,CG是晶能晶裝,CG是2FDLTLVTL的晶能晶裝,CG是元素,CG是元化域裡面,晶能為新的一個元素。</td><td class="fixed">设 $f(z)$ 在圆环域 $R_1 &lt; |z - z_0| &lt; R_2$ 内处处解析，那末 $f(z)$ 在 $D$ 内可展开成洛朗级数 $$f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n,$$ 其中 $$c_n = \frac{1}{2\pi i} \int_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} d\zeta$$ 为洛朗系数，$(n = 0, \pm 1, \cdots)$，$C$ 为圆环域内绕 $z_0$ 的任一正向简单闭曲线。 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1 &lt; |z - z_0| &lt; R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n,$$
+其中 $$c_n = \frac{1}{2\pi i} \int_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} d\zeta$$ 为洛朗系数.
+$$(n = 0, \pm 1, \cdots)$$
+$C$ 为圆环域内绕 $z_0$ 的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>3</td><td>213.9s</td><td class="raw">所以我们特殊的园环,我们说去西宁,包括园的外园,都是特殊的园,我上回摸了一道题目,我不知道大家有没有能做什么,我记得我本于赛季公鸡。</td><td class="fixed">所以我们特殊的圆环，我们说去心邻域，包括圆的外圆，都是特殊的圆环。我上回摸了一道题目，我不知道大家有没有能做出来，我记得我本于赛季公鸡。 <span class="badge">不确定</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1&lt;|z-z_0|&lt;R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n,$$
+其中 $$c_n=\frac{1}{2\pi i}\int_C \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta$$ 为洛朗系数.
+$(n=0,\pm1,\pm2,\cdots)$
+$C$为圆环域内绕$z_0$的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>4</td><td>240.0s</td><td class="raw">如果你把晒季根基,它是在屈膝領域裡面是窒息的。</td><td class="fixed">如果你把赛季根基，它是在去心邻域里面是窒息的。 <span class="badge">不确定</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1&lt;|z-z_0|&lt;R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n,$$
+其中 $$c_n=\frac{1}{2\pi i}\int_C \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta$$ 为洛朗系数.
+$(n=0,\pm1,\pm2,\cdots)$
+$C$为圆环域内绕$z_0$的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>5</td><td>251.9s</td><td class="raw">如果晒季你在屈膝領域裡面,展開著你名為新的破老極數的話,大家選擇一般的角度,你會怎麼說?</td><td class="fixed">如果赛季你在去心邻域里面，展开成你名为新的洛朗级数的话，大家选择一般的角度，你会怎么说？ <span class="badge">不确定</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1&lt;|z-z_0|&lt;R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n,$$
+其中 $$c_n=\frac{1}{2\pi i}\int_C \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta$$ 为洛朗系数.
+$(n=0,\pm1,\pm2,\cdots)$
+$C$为圆环域内绕$z_0$的任一正向简单闭曲线.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>6</td><td>263.6s</td><td class="raw">一般的程度。</td><td class="fixed">一般的程度。 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1&lt;|z-z_0|&lt;R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n,$$
+其中 $$c_n=\frac{1}{2\pi i}\int_C \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta$$ 为洛朗系数.
+$(n=0,\pm1,\pm2,\cdots)$
+$C$为圆环域内绕$z_0$的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>7</td><td>270.3s</td><td class="raw">你自己去想,我自己的话可能会选择代理系统码,我就假设它是一个连续,加上C的4,G的4,C的4E,代理系统码,然后比较一下。</td><td class="fixed">你自己去想，我自己的话可能会选择代理系统码，我就假设它是一个连续，加上C的4，G的4，C的4E，代理系统码，然后比较一下。 <span class="badge">不确定</span></td><td>changed</td><td class="board">二、洛朗级数的概念
+定理 设 $f(z)$ 在圆环域 $R_1&lt;|z-z_0|&lt;R_2$ 内处处解析，
+那末 $f(z)$ 在 $D$ 内可展开成洛朗级数
+$$f(z)=\sum_{n=-\infty}^{\infty} c_n(z-z_0)^n,$$
+其中 $$c_n=\frac{1}{2\pi i}\int_C \frac{f(\zeta)}{(\zeta-z_0)^{n+1}}d\zeta$$ 为洛朗系数.
+$(n=0,\pm1,\pm2,\cdots)$
+$C$为圆环域内绕$z_0$的任一正向简单闭曲线.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>8</td><td>330.0s</td><td class="raw">第一种情况的话,虽然说它是一个医获,它不是人,但是像这种题目的话,你也要考虑进取,这种情况你也要考虑进取,它在这个过程中是展开了太多技术,这个题目我们算了这样,那我们接下来看说语的说明。</td><td class="fixed">第一种情况的话，虽然说它是一个圆环域，但是像这种题目的话，你也要考虑，这种情况你也要考虑，它在这个过程中是展开了，这个题目我们算了这样，那我们接下来看。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例3 将函数 $f(z)=\frac{1}{(z-1)(z-2)}$ 在适当圆环域内
+展开为 $z$ 的洛朗级数.
+解 $z$ 的圆环域包括
+1) $|z|&lt;1$;   2) $1&lt;|z|&lt;2$;   3) $2&lt;|z|&lt;+\infty$.
+把 $f(z)$ 在这些区域内展开成洛朗级数.
+$f(z)=\frac{1}{(1-z)}-\frac{1}{(2-z)}$,
+1) 在 $|z|&lt;1$ 内,</td></tr><tr class="changed" data-changed="1" data-source="board"><td>9</td><td>365.6s</td><td class="raw">韩束在以金融中心的描写的过程中,尽管含有这些负面价,而且这里又是这些上级企业,但是这里可能是韩束和这些企业,也可能不是两界企业,大多数情况下是F的企业,大多数情况下是两界企业。</td><td class="fixed">函数 $f(z)$ 在以 $z_0$ 为中心的圆环域内的洛朗级数中尽管含有 $z-z_0$ 的负幂项，而且 $z_0$ 又是这些项的奇点，但是 $z_0$ 可能是函数 $f(z)$ 的奇点，也可能不是 $f(z)$ 的奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">说明：
+1. 函数 $f(z)$ 在以 $z_0$ 为中心的圆环域内的洛朗级数中尽管含有 $z-z_0$ 的负幂项，而且 $z_0$ 又是这些项的奇点，但是 $z_0$ 可能是函数 $f(z)$ 的奇点，也可能不是 $f(z)$ 的奇点。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>10</td><td>394.1s</td><td class="raw">所以这个时候,CN的系数化,你就不要写高位导的公式,它这一点都很可能,不可能,给一定的函数要进一副平面内的一点进行之后,函数在各个不同的语言而言中,有不同的过程才开始。</td><td class="fixed">所以这个时候，$c_n$ 的系数，你就不要写高阶导的公式，它这一点都很可能，不可能，给一定的函数要进复平面内的一点进行之后，函数在各个不同的圆环域中，有不同的展开式。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">说明：
+1. 函数 $f(z)$ 在以 $z_0$ 为中心的圆环域内的洛朗级数中尽管含有 $z-z_0$ 的负幂项，而且 $z_0$ 又是这些项的奇点，但是 $z_0$ 可能是函数 $f(z)$ 的奇点，也可能不是 $f(z)$ 的奇点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>11</td><td>450.0s</td><td class="raw">還說再努力給定的去把援華域的各種展開施行</td><td class="fixed">给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，函数在各个不同的圆环域中有不同的洛朗展开式（包括泰勒展开式作为它的特例）。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>12</td><td>454.3s</td><td class="raw">你三個不同的援華域</td><td class="fixed">函数在各个不同的圆环域中有不同的洛朗展开式。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>13</td><td>457.9s</td><td class="raw">那你當然要有三種不同的展開施行,對吧?</td><td class="fixed">在各个不同的圆环域中有不同的洛朗展开式。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>14</td><td>462.3s</td><td class="raw">你給定了一個錯誤</td><td class="fixed">给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>15</td><td>463.9s</td><td class="raw">當然你的展開施行肯定是有缺點的</td><td class="fixed">函数在各个不同的圆环域中有不同的洛朗展开式。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="same" data-changed="0" data-source="asr"><td>16</td><td>466.5s</td><td class="raw">這是我的提醒</td><td class="fixed">这是我的提醒 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">2. 给定了函数 \(f(z)\) 与复平面内的一点 \(z_0\) 以后，
+函数在各个不同的圆环域中有不同的洛朗展开
+式（包括泰勒展开式作为它的特例）.
+
+问题：这与洛朗展开式的唯一性是否相矛盾？
+回答：不矛盾.
+
+（唯一性：指函数在某一个给定的圆环域内的洛
+朗展开式是唯一的）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>17</td><td>480.2s</td><td class="raw">还要近于C.2前G.3平方厘米,在L.A.盘域影响于G.2和L.1类的情况的展示。</td><td class="fixed">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$ 内的洛朗展开式。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>18</td><td>535.0s</td><td class="raw">現在要吃吃羊肉麵的印象</td><td class="fixed">解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$ <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>19</td><td>537.0s</td><td class="raw">你給我把它切下來</td><td class="fixed">你给我把它切下来 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>20</td><td>540.0s</td><td class="raw">主要是展開了近點三的平方分析,在圓環分析展開。</td><td class="fixed">主要是展开 $(z-3)^2$ 这一项，在圆环域内展开。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>21</td><td>547.9s</td><td class="raw">那麼近點三的平方分析的話,這個圓環分析,這是3,是這樣的一個圓環分析。</td><td class="fixed">那么 $(z-3)^2$ 这一项的话，这个圆环域，这是 $z=3$，是这样的一个圆环域。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>22</td><td>559.9s</td><td class="raw">近點三的平方分析,分析過程它是解析的,所以近點三的平方分析。</td><td class="fixed">$(z-3)^2$ 这一项，在圆环域内它是解析的，所以展开 $(z-3)^2$ 这一项。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>23</td><td>570.0s</td><td class="raw">在这一过节目,应该来讲,它展开的是一个态度情绪,它展开的应该是态度情绪。</td><td class="fixed">在这一部分，应该来讲，它展开的是一个洛朗级数，它展开的应该是洛朗级数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>24</td><td>577.0s</td><td class="raw">所以,它的展法其实之前都讲过,你把自己的三分之一展开之后再回到,</td><td class="fixed">所以，它的展开方法其实之前都讲过，你把 $\frac{1}{z-3}$ 展开之后再回到…… <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>25</td><td>586.9s</td><td class="raw">把自己的三分之一,咱们以二维新的这样的立法,不算回到。</td><td class="fixed">把 $\frac{1}{z-3}$ 展开，咱们以 $z-2$ 为新的变量，这样展开。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>26</td><td>600.0s</td><td class="raw">季节三的平方分析给予父的季节三分析出来。这里有细语,说到云之后,这里是N比1到的情况,你写了N比0到的情况,N比0的话,这里出现了一个负面影响,这也是一些小细节的负面影响。</td><td class="fixed">这里要注意，求导之后，这里是 n 从 1 到无穷的情况；如果写成 n 从 0 到无穷，那么 n=0 这一项求导后为零，会多出一个负号，这是细节问题。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例4 求 $f(z)=\frac{1}{(z-2)(z-3)^2}$ 在圆环域：$0&lt;|z-2|&lt;1$
+内的洛朗展开式.
+解 $\frac{1}{z-3}=\frac{1}{z-2-1}=-\frac{1}{1-(z-2)}=-\sum_{n=0}^{\infty}(z-2)^n$
+$\frac{1}{(z-3)^2}=-(\frac{1}{z-3})&#x27;=(\sum_{n=0}^{\infty}(z-2)^n)&#x27;=\sum_{n=0}^{\infty}n(z-2)^{n-1}$
+所以 $f(z)=\frac{1}{(z-2)(z-3)^2}=\sum_{n=1}^{\infty}n(z-2)^{n-2}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>27</td><td>691.1s</td><td class="raw">后面这一项画在这一个圆环面转开,那么这里面大家也是要看清楚,它是展开成以2为心的这样一个技术,所以心在那里心在2,</td><td class="fixed">后面这一项要在以2为心的圆环域内展开，所以大家要看清楚，展开成以2为心的级数，圆心在2。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">例5 求 $f(z)=\frac{z^2-2z+5}{(z-2)(z^2+1)}$ 在以下圆环域：
+(1) $1&lt;|z|&lt;2$；(2) $0&lt;|z-2|&lt;\sqrt{5}$ 内的洛朗展开式.
+解 $f(z)=\frac{1}{z-2}-\frac{2}{z^2+1}$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>28</td><td>709.2s</td><td class="raw">企业的话说,近年平方加1.2的起点是正多I,I在这里,I-4I,所以你把这个圆圆的话说来。</td><td class="fixed">解 $f(z)=\frac{1}{z-2}-\frac{2}{z^2+1}$ <span class="badge board">投影</span></td><td>changed</td><td class="board">例5 求 $f(z)=\frac{z^2-2z+5}{(z-2)(z^2+1)}$ 在以下圆环域：
+(1) $1&lt;z&lt;2$；(2) $0&lt;z-2&lt;\sqrt{5}$ 内的洛朗展开式.
+解 $f(z)=\frac{1}{z-2}-\frac{2}{z^2+1}$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>29</td><td>840.0s</td><td class="raw">这个有个关系,是一般与特殊的关系,诺朗级数是一个双边秘密数,即解析部分只有普通秘密数,诺朗级数的双边区域是圆环率,R小于G,G小于A,这个事情不需要解释,当R比A比7的负面秘密数,就是负面相没有的时候,诺朗级数就退化成太阶级数了。</td><td class="fixed">这个有个关系，是一般与特殊的关系。洛朗级数是一个双边级数，而泰勒级数只有普通项（非负幂项）。洛朗级数的双边区域是圆环域 R &lt; |z| &lt; R&#x27;（或 R &lt; |z-a| &lt; R&#x27;），当负幂项没有的时候，洛朗级数就退化成泰勒级数了。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">思考题
+
+洛朗级数与泰勒级数有何关系？</td></tr><tr class="changed" data-changed="1" data-source="board"><td>30</td><td>871.4s</td><td class="raw">我父母講給我啊 不知道你居然有聽到我講給你</td><td class="fixed">思考题答案：是一般与特殊的关系。洛朗级数是一个双边幂级数，其解析部分是一个普通幂级数；洛朗级数的收敛区域是圆环域 $r&lt;|z-z_0|&lt;R$。当 $z_0=0, r=0, c_{-n}=0$ 时，洛朗级数就退化为泰勒级数了。 <span class="badge board">投影</span></td><td>changed</td><td class="board">思考题答案
+是一般与特殊的关系.
+洛朗级数是一个双边幂级数,其解析部分是
+一个普通幂级数;
+洛朗级数的收敛区域是圆环域 $r&lt;|z-z_0|&lt;R$.
+当 $z_0=0, r=0, c_{-n}=0$ 时,
+洛朗级数就退化为泰勒级数了.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>31</td><td>875.4s</td><td class="raw">所以你上次做沒有</td><td class="fixed">所以你上次做没有 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">思考题答案
+是一般与特殊的关系.
+洛朗级数是一个双边幂级数,其解析部分是
+一个普通幂级数;
+洛朗级数的收敛区域是圆环域 $r&lt;|z-z_0|&lt;R$.
+当 $z_0=0, r=0, c_{-n}=0$ 时,
+洛朗级数就退化为泰勒级数了.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>32</td><td>878.4s</td><td class="raw">做沒有</td><td class="fixed">做没有 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">登录
+请输入手机号
+验证码
+获取验证码
+登录/注册
+未注册的手机号验证后将自动创建新账号
+登录即代表您已同意《用户协议》和《隐私政策》
+其他登录方式</td></tr><tr class="same" data-changed="0" data-source="asr"><td>33</td><td>880.4s</td><td class="raw">對 都有支持你</td><td class="fixed">对 都有支持你 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">登录
+请输入手机号
+验证码
+获取验证码
+登录/注册
+未注册的手机号验证后将自动创建新账号
+登录即代表您已同意《用户协议》和《隐私政策》
+其他登录方式</td></tr><tr class="same" data-changed="0" data-source="asr"><td>34</td><td>898.8s</td><td class="raw">謝謝</td><td class="fixed">谢谢 </td><td>unchanged</td><td class="board">北京航空航天大学
+BEIHANG UNIVERSITY
+74
+北京航空航天大学
+BEIHANG UNIVERSITY
+空天报国担使命 奋进一流启新程
+热烈庆祝北京航空航天大学建校74周年
+北京航空航天大学
+通知公告
+2025年11月...
+2025年11月...
+2025年11月...
+2025年11月...
+更多&gt;&gt;
+校园网准入认证系统
+用户名
+密码
+登录
+IP地址: 10.111.11.111
+http://10.111.11.111
+退出</td></tr><tr class="changed" data-changed="1" data-source="board"><td>35</td><td>930.7s</td><td class="raw">零小於這點之名的摩、小於哥達類,促助解析,則稱這名為安靜的孤立其年。</td><td class="fixed">如果函数 $f(z)$ 在 $z_0$ 不解析，但 $f(z)$ 在 $z_0$ 的某一去心邻域 $0&lt;|z-z_0|&lt;\delta$ 内处处解析，则称 $z_0$ 为 $f(z)$ 的孤立奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、孤立奇点的概念
+定义 如果函数 $f(z)$ 在 $z_0$ 不解析，但 $f(z)$ 在 $z_0$ 的某一去心邻域 $0&lt;|z-z_0|&lt;\delta$ 内处处解析，则称 $z_0$ 为 $f(z)$ 的孤立奇点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>36</td><td>940.4s</td><td class="raw">那麼我們可以開一個例子,零就是賽靜根基的孤立其年,賽靜根基在零這點的話它不解析,但是在一個虛心領域裡面它是解析的,所以零是它的孤立其年。</td><td class="fixed">那么我们可以看一个例子，零就是 $\frac{\sin z}{z}$ 的孤立奇点，$\frac{\sin z}{z}$ 在零这点的话它不解析，但是在一个去心邻域里面它是解析的，所以零是它的孤立奇点。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">一、孤立奇点的概念
+定义 如果函数 $f(z)$ 在 $z_0$ 不解析，但 $f(z)$ 在 $z_0$ 的某一去心邻域 $0&lt;|z-z_0|&lt;\delta$ 内处处解析，则称 $z_0$ 为 $f(z)$ 的孤立奇点.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>37</td><td>979.0s</td><td class="raw">好,那我就知道</td><td class="fixed">好,那我就知道 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">一、孤立奇点的概念
+定义 如果函数 $f(z)$ 在 $z_0$ 不解析，但 $f(z)$ 在 $z_0$ 的某一去心邻域 $0&lt;|z-z_0|&lt;\delta$ 内处处解析，则称 $z_0$ 为 $f(z)$ 的孤立奇点.
+例 $z=0$ 是函数 $e^{\frac{1}{z}}$，$\frac{\sin z}{z}$ 的孤立奇点.
+注意：孤立奇点一定是奇点，但奇点不一定是孤立奇点.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>38</td><td>1200.2s</td><td class="raw">這是兩者的解釋和位置,所以這個定義是說,這兩個定義是一樣的,你是可具體的宗教理念是意味著繼續進行,你要繼續存在的機會,存在的機會,證明,必要性,設定為二者。</td><td class="fixed">定理 设函数 f(z) 在 0&lt;|z-z_0|&lt;δ(0≤δ&lt;+∞) 内解析，则 z_0 为 f(z) 的可去奇点的充分必要条件是 lim_{z→z_0} f(z) 存在且有限.(4.16) 下面证明必要性。 <span class="badge board">投影</span></td><td>changed</td><td class="board">定理 设函数 \(f(z)\) 在 \(0&lt;|z-z_0|&lt;\delta(0\le\delta&lt;+\infty)\) 内解析，
+则 \(z_0\) 为 \(f(z)\) 的可去奇点的充分必要条件是 \(\lim\limits_{z\to z_0} f(z)\)
+存在且有限.(4.16)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>39</td><td>1230.5s</td><td class="raw">具體,從而在影響於禁言禁語的邏輯,然後禁語施以禮,加上施以禁語的禁語,也就是加上施以禁語的恩斥法,這個講序。</td><td class="fixed">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim\limits_{z\to z_0} f(z)$ 存在且有限.(4.16) 证 必要性 设 $z_0$ 为 $f(z)$ 的可去奇点， <span class="badge board">投影</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim\limits_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>40</td><td>1245.3s</td><td class="raw">那麼這個時候,它的極限的講法,大家看一下,應為禁語施以禁語的話,應該就是施以禁語,</td><td class="fixed">那么这个时候，它的极限的讲法，大家看一下，因为这是可去奇点的话，应该就是极限存在且有限， <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim\limits_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>41</td><td>1290.0s</td><td class="raw">那么它的核函数呢,我们记得基性,我们知道这个V级数的核函数在这个收敛源,记得基因的魔权,这还得是几级,对吧,在这个收敛源是几级,所以呢,特别的,这个基性的话,在这些基因数是连续的,这就对了,当G不为基因的时候,我们知道这个LG是给基因,对对对。</td><td class="fixed">因为上式右端幂级数的和函数 g(z) 在 |z-z_0|&lt;δ 内解析，所以 g(z) 在 z_0 处连续，从而 lim_{z→z_0} f(z) = lim_{z→z_0} g(z) = g(z_0) 存在且有限。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le\delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim_{z\to z_0}f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$
+因为上式右端幂级数的和函数 $g(z)$ 在 $|z-z_0|&lt;\delta$ 内解析，</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>42</td><td>1350.6s</td><td class="raw">接近的極限是什麽,它的極限就是蜥蜴,它就是蜥蜴,因爲我們秘密術,除了可以獨向蜥蜴之外,還可以獨向大極限,還可以獨向大極限,所以這樣的話就是蜥蜴,所以這個</td><td class="fixed">极限是什么？它的极限就是 $c_0$，它就是 $c_0$。因为我们幂级数除了可以逐项求导之外，还可以逐项求极限，所以这样的话就是 $c_0$。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$
+因为上式右端幂级数的和函数 $g(z)$ 在 $|z-z_0|&lt;\delta$ 内解析，
+特别在 $z=z_0$ 处连续，当 $z\ne z_0$ 时，记 $f(z)=g(z)$，则
+$\lim_{z\to z_0} f(z)=\lim_{z\to z_0} g(z)=c_0.$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>43</td><td>1380.0s</td><td class="raw">底下把經濟拿出來的話,就是為了輔助說明,我可以。這一個問題的話,我可以獨善反極限,是為了輔助說明這個情況。</td><td class="fixed">底下把证明写出来的话，就是为了辅助说明。这一个问题的话，我可以逐项求极限，是为了辅助说明这个情况。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$
+因为上式右端幂级数的和函数 $g(z)$ 在 $|z-z_0|&lt;\delta$ 内解析，
+特别在 $z=z_0$ 处连续，当 $z\ne z_0$ 时，记 $f(z)=g(z)$，则
+$\lim_{z\to z_0} f(z)=\lim_{z\to z_0} g(z)=c_0.$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>44</td><td>1392.5s</td><td class="raw">所以從這個證明,我們可以看出來什麼?我們可以看出來這樣的信息。</td><td class="fixed">所以从这个证明，我们可以看出来什么？我们可以看出来这样的信息。 </td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$
+因为上式右端幂级数的和函数 $g(z)$ 在 $|z-z_0|&lt;\delta$ 内解析，
+特别在 $z=z_0$ 处连续，当 $z\ne z_0$ 时，记 $f(z)=g(z)$，则
+$\lim_{z\to z_0} f(z)=\lim_{z\to z_0} g(z)=c_0.$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>45</td><td>1440.0s</td><td class="raw">就是这个右边这个秘密数的核碳,对不对?它是一个解析的。</td><td class="fixed">就是这个右边这个幂级数的和函数，对不对？它是一个解析的。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta(0\le \delta&lt;+\infty)$ 内解析，
+则 $z_0$ 为 $f(z)$ 的可去奇点的充分必要条件是 $\lim_{z\to z_0} f(z)$
+存在且有限.(4.16)
+证 必要性
+设 $z_0$ 为 $f(z)$ 的可去奇点，从而在 $0&lt;|z-z_0|&lt;\delta$ 内有
+$f(z)=c_0+c_1(z-z_0)+\cdots+c_n(z-z_0)^n+\cdots$
+因为上式右端幂级数的和函数 $g(z)$ 在 $|z-z_0|&lt;\delta$ 内解析，
+特别在 $z=z_0$ 处连续，当 $z\ne z_0$ 时，记 $f(z)=g(z)$，则
+$\lim_{z\to z_0} f(z)=\lim_{z\to z_0} g(z)=c_0.$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>46</td><td>1531.2s</td><td class="raw">这只是评论,精彩的地方肯定是这个级别的地方,但是这个的话,其实这种级别的话比较简单。</td><td class="fixed">这只是评论，精彩的地方肯定是这个级别的地方，但是这个的话，其实这种级别的话比较简单。 <span class="badge">不确定</span></td><td>changed</td><td class="board">充分性 设在0&lt;|z-z_0|&lt;\delta内f(z)的洛朗展开式为
+f(z)=\sum_{n=-\infty}^{+\infty}c_n(z-z_0)^n.
+由于\lim_{z\to z_0}f(z)存在，则存在正数M和\rho(&lt;\delta)使得
+0&lt;|z-z_0|&lt;\rho时，|f(z)|\le M.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>47</td><td>1541.5s</td><td class="raw">你极限存在的话,它要证明,极限存在的话,为什么它的负面上的系数都是你,你就是极限存在的话。</td><td class="fixed">极限存在的话，它要证明，极限存在的话，为什么它的负幂次上的系数都是零，你就是极限存在的话。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">充分性 设在0&lt;|z-z_0|&lt;\delta内f(z)的洛朗展开式为
+f(z)=\sum_{n=-\infty}^{+\infty}c_n(z-z_0)^n.
+由于\lim_{z\to z_0}f(z)存在，则存在正数M和\rho(&lt;\delta)使得
+0&lt;|z-z_0|&lt;\rho时，|f(z)|\le M.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>48</td><td>1560.0s</td><td class="raw">爲什麽負面上的汽水有多汽水,那麽這裏面它是用了一個動物海外式的公式,首先你的極限池填在的話,它是有汽的,你如果有極限池填的話,它在一個小貨裏面上有汽的,它的負面上有汽,裡面有公式對不對,汽的貨等於200MD,用這兩種汽,注意汽的貨等於200MD,</td><td class="fixed">为什么负幂次上的系数都是零，那么这里面它是用了一个洛朗展开式的公式，首先你的极限存在的话，它是有界的，你如果有极限存在的话，它在一个小范围内是有界的，它的负幂次上有界，里面有公式对不对，系数的模等于200MD，用这两种，注意系数的模等于200MD。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">充分性 设在0&lt;|z-z_0|&lt;\delta内f(z)的洛朗展开式为
+f(z)=\sum_{n=-\infty}^{+\infty}c_n(z-z_0)^n.
+由于\lim_{z\to z_0}f(z)存在，则存在正数M和\rho(&lt;\delta)使得
+0&lt;|z-z_0|&lt;\rho时，|f(z)|\le M.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>49</td><td>1621.4s</td><td class="raw">二百多,除以多的分開,分之五,分之一,二之多,這是負比項的系數。</td><td class="fixed">≤ \frac{1}{2\pi} M 2\pi\rho/\rho^{n+1} (n=1,2,\cdots) <span class="badge board">投影</span></td><td>changed</td><td class="board">≤ \frac{1}{2\pi} M 2\pi\rho/\rho^{n+1} (n=1,2,)
+令 \rho \to 0 得 c_n=0, (n=1,2,\cdots),</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>50</td><td>1629.4s</td><td class="raw">所以,因為這個式子,這個CNN的系數,它不管你圓的半徑多大,它都是,基本上都是相同的,CNN的系數。</td><td class="fixed">所以，因为这个式子，这个 c_n 的系数，它不管你圆的半径多大，它都是，基本上都是相同的，c_n 的系数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">≤ \frac{1}{2\pi} M 2\pi\rho/\rho^{n+1} (n=1,2,)
+令 \rho \to 0 得 c_n=0, (n=1,2,\cdots),</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>51</td><td>1643.4s</td><td class="raw">所以,這個可以命什麼?命圓的半徑,它去比,多去比,知道嗎?</td><td class="fixed">所以，这个可以令什么？令圆的半径 \rho 趋于零，知道吗？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">≤ \frac{1}{2\pi} M 2\pi\rho/\rho^{n+1} (n=1,2,)
+令 \rho \to 0 得 c_n=0, (n=1,2,\cdots),</td></tr><tr class="changed" data-changed="1" data-source="board"><td>52</td><td>1681.0s</td><td class="raw">这些名为一级简易处理器和二级处理器,那你每次学到的这个可去,那当然可去,这里面你把它打开就行了,打开或者说打一线也可以,打开的话正好是冰箱有实际的状态,所以它是可去的,或者打一线。</td><td class="fixed">所以 z=0 为 (e^z-1)/z 的可去奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例2  $z=0$ 为 $\frac{e^z-1}{z}$ 的哪种孤立奇点.
+解  $\frac{e^z-1}{z}=\frac{1}{z}(1+z+\frac{1}{2!}z^2+\cdots+\frac{1}{n!}z^n+\cdots-1)$
+$=1+\frac{1}{2!}z+\cdots+\frac{1}{n!}z^{n-1}+\cdots,\ 0&lt;z&lt;+\infty$
+无负幂项
+所以 $z=0$ 为 $\frac{e^z-1}{z}$ 的可去奇点.
+另解  因为 $\lim_{z\to 0}\frac{e^z-1}{z}=\lim_{z\to 0}e^z$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>53</td><td>1800.9s</td><td class="raw">这个叫M级级,我们之前学过M级零点,现在用来一个M级级</td><td class="fixed">这个叫m级极点，我们之前学过m级零点，现在来学一个m级极点。 <span class="badge infer">推理</span></td><td>changed</td><td class="board">2. 极点
+1) 定义 如果洛朗级数中只有有限多个 $z-z_0$ 的
+负幂项，且
+$$f(z)=c_{-m}(z-z_0)^{-m}+\cdots+c_{-2}(z-z_0)^{-2}+c_{-1}(z-z_0)^{-1}$$
+$$+c_0+c_1(z-z_0)+\cdots \quad (m \ge 1, \ c_{-m} \ne 0)$$
+那末孤立奇点 $z_0$ 称为函数 $f(z)$ 的 $m$ 级极点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>54</td><td>1811.3s</td><td class="raw">这个是级减级,级减的汉语有定义汉语,莫罗产的是顺利项目有定义</td><td class="fixed">这个是极点，极点的汉语定义，洛朗级数中只有有限多个负幂项。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2. 极点
+1) 定义 如果洛朗级数中只有有限多个 $z-z_0$ 的
+负幂项，且
+$$f(z)=c_{-m}(z-z_0)^{-m}+\cdots+c_{-2}(z-z_0)^{-2}+c_{-1}(z-z_0)^{-1}$$
+$$+c_0+c_1(z-z_0)+\cdots \quad (m \ge 1, \ c_{-m} \ne 0)$$
+那末孤立奇点 $z_0$ 称为函数 $f(z)$ 的 $m$ 级极点.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>55</td><td>1831.8s</td><td class="raw">再进行的某区区医院的解析,解发癌解析的过程,那么这是一个比较实用的,它等待的一个办理方法,如果你是L5级的系列的话,然后这就能显成进行的M值帮分支代替,然后呢</td><td class="fixed">接下来我们讲极点的判定方法。首先是由定义判别：f(z)的洛朗展开式中含有 z-z_0 的负幂项为有限项。然后是由定义的等价形式判别：在点 z_0 的某去心邻域内 f(z) = <span class="badge board">投影</span></td><td>changed</td><td class="board">2)极点的判定方法
+(1) 由定义判别
+f(z)的洛朗展开式中含有 z-z_0 的负幂项为有限项.
+(2) 由定义的等价形式判别
+在点 z_0 的某去心邻域内 f(z) =</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>56</td><td>1890.0s</td><td class="raw">因爲這個距離要解決優勢,從2到3的話是比較清楚的,從2到3是比較清楚的,這時候我想强調的點是什麼呢?就是這個極限,因爲這個距離,這個極限,這個極限。</td><td class="fixed">从(2)到(3)是比较清楚的，这时候我想强调的点是什么呢？就是这个极限。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2) 极点的判定方法.
+(1) 由定义判别
+$f(z)$ 的洛朗展开式中含有 $z-z_0$ 的负幂项为有限项.
+(2) 由定义的等价形式判别
+在点 $z_0$ 的某去心邻域内 $f(z)=\frac{\varphi(z)}{(z-z_0)^m}$
+其中 $\varphi(z)$ 在 $z_0$ 的邻域内解析, 且 $\varphi(z_0)\neq 0$.
+(3) 利用极限 $\lim_{z\to z_0} f(z)=\infty$ 判断.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>57</td><td>1983.6s</td><td class="raw">所以从我刚才说明可以得到,很容易从2到3,那我其实比较困难的是从3到1,那我们可以看,定义</td><td class="fixed">所以从我刚才说明可以得到，很容易从2到3，那我其实比较困难的是从3到1，那我们可以看，定义 <span class="badge">不确定</span></td><td>changed</td><td class="board">定理4.17 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，则
+$z_0$ 为 $f(z)$ 的 $m$ 级极点的充分必要条件是 $f(z)$ 在
+$0&lt;|z-z_0|&lt;\delta$ 内可表示为
+$$f(z)=\frac{\varphi(z)}{(z-z_0)^m}$$
+的形式，其中 $\varphi(z)$ 在 $z_0$ 解析，且 $\varphi(z_0)\neq 0$。
+证 必要性 设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，</td></tr><tr class="changed" data-changed="1" data-source="board"><td>58</td><td>2010.8s</td><td class="raw">这个函数趋于0对解析,则制定为LG的M级级别的充耐性辨识,LG占1亿小级级别级别的模,小级各团队和表区的程度,LG比YG足以纪解制定M48,YG解析减YG的作用,证明必要性。</td><td class="fixed">定理4.17 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，则 $z_0$ 为 $f(z)$ 的 $m$ 级极点的充分必要条件是 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内可表示为 $$f(z)=\frac{\varphi(z)}{(z-z_0)^m}$$ 的形式，其中 $\varphi(z)$ 在 $z_0$ 解析，且 $\varphi(z_0)\neq 0$。证 必要性 设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析， <span class="badge board">投影</span></td><td>changed</td><td class="board">定理4.17 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，则
+$z_0$ 为 $f(z)$ 的 $m$ 级极点的充分必要条件是 $f(z)$ 在
+$0&lt;|z-z_0|&lt;\delta$ 内可表示为
+$$f(z)=\frac{\varphi(z)}{(z-z_0)^m}$$
+的形式，其中 $\varphi(z)$ 在 $z_0$ 解析，且 $\varphi(z_0)\neq 0$。
+证 必要性 设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>59</td><td>2040.3s</td><td class="raw">涉MG,在趨勢民族的解析,進行為M集結。</td><td class="fixed">设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，进行为 $m$ 级极点。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">定理4.17 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，则
+$z_0$ 为 $f(z)$ 的 $m$ 级极点的充分必要条件是 $f(z)$ 在
+$0&lt;|z-z_0|&lt;\delta$ 内可表示为
+$$f(z)=\frac{\varphi(z)}{(z-z_0)^m}$$
+的形式，其中 $\varphi(z)$ 在 $z_0$ 解析，且 $\varphi(z_0)\neq 0$。
+证 必要性 设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，</td></tr><tr class="changed" data-changed="1" data-source="board"><td>60</td><td>2048.7s</td><td class="raw">我們在這個趨勢民族可以展開的錄老男士,這個意思加上去,這裡面根據經營的話,我們知道,C有負連口的話,它是負連型的,所以你把技能進行的負連方式放最下面的方式,</td><td class="fixed">设 f(z) 在 0&lt;|z-z_0|&lt;δ 内解析，z_0 为 f(z) 的 m 级极点，那么在 0&lt;|z-z_0|&lt;δ 内， <span class="badge board">投影</span></td><td>changed</td><td class="board">定理4.17 设函数 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，则 $z_0$ 为 $f(z)$ 的 $m$ 级极点的充分必要条件是 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内可表示为
+$$f(z)=\frac{\varphi(z)}{(z-z_0)^m}$$
+的形式，其中 $\varphi(z)$ 在 $z_0$ 解析，且 $\varphi(z_0)\neq 0$。
+证 必要性 设 $f(z)$ 在 $0&lt;|z-z_0|&lt;\delta$ 内解析，$z_0$ 为 $f(z)$ 的 $m$ 级极点，那么在 $0&lt;|z-z_0|&lt;\delta$ 内，</td></tr><tr class="changed" data-changed="1" data-source="board"><td>61</td><td>2190.6s</td><td class="raw">进行为含数M级的M级级变的充耀条件式,进行M级零点,进行M级零点,进行M级零点,进行M级零点,进行M级零点。</td><td class="fixed">定理4.18  z = z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z) = 1/f(z) 在 z_0 解析且以 z_0 为 m 级零点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">f(z) = \frac{b_m}{(z-z_0)^m} + \frac{b_{m-1}}{z-z_0} + b_m + b_{m+1}(z-z_0) + \quad (b_m \neq 0)
+
+于是 z_0 为 f(z) 的 m 级极点.
+
+定理4.18  z = z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z) = \frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>62</td><td>2280.8s</td><td class="raw">那我们之前学的凝结是什么?你是M级凝结的话,你就能学一个什么?</td><td class="fixed">那我们之前学的极点是什么？它是 m 级极点的话，你就能得到一个什么？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">f(z)=\frac{b_m}{(z-z_0)^m}+\cdots+\frac{b_1}{z-z_0}+b_0+b_1(z-z_0)+\cdots\quad(b_m\neq 0)
+于是 z_0 为 f(z) 的 m 级极点.
+定理4.18  z=z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z)=\frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.
+定理4.19  设 z_0 为函数 f(z) 的孤立奇点, 则 z_0 为 f(z) 的极点的充分必要条件是</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>63</td><td>2290.9s</td><td class="raw">纪念的M四方成一个什么?成纪性环境,对不对?</td><td class="fixed">极点的 m 阶方成一个什么？成极性环境，对不对？ <span class="badge">不确定</span></td><td>changed</td><td class="board">f(z)=\frac{b_m}{(z-z_0)^m}+\cdots+\frac{b_1}{z-z_0}+b_0+b_1(z-z_0)+\cdots\quad(b_m\neq 0)
+于是 z_0 为 f(z) 的 m 级极点.
+定理4.18  z=z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z)=\frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.
+定理4.19  设 z_0 为函数 f(z) 的孤立奇点, 则 z_0 为 f(z) 的极点的充分必要条件是</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>64</td><td>2294.9s</td><td class="raw">这个纪性环境,然后这个凝结也不明,对吧?</td><td class="fixed">这个极性环境，然后这个极点也不明，对吧？ <span class="badge">不确定</span></td><td>changed</td><td class="board">f(z)=\frac{b_m}{(z-z_0)^m}+\cdots+\frac{b_1}{z-z_0}+b_0+b_1(z-z_0)+\cdots\quad(b_m\neq 0)
+于是 z_0 为 f(z) 的 m 级极点.
+定理4.18  z=z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z)=\frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.
+定理4.19  设 z_0 为函数 f(z) 的孤立奇点, 则 z_0 为 f(z) 的极点的充分必要条件是</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>65</td><td>2298.9s</td><td class="raw">就是我们想要的,对吧?</td><td class="fixed">就是我们想要的，对吧？ </td><td>changed</td><td class="board">f(z)=\frac{b_m}{(z-z_0)^m}+\cdots+\frac{b_1}{z-z_0}+b_0+b_1(z-z_0)+\cdots\quad(b_m\neq 0)
+于是 z_0 为 f(z) 的 m 级极点.
+定理4.18  z=z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z)=\frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.
+定理4.19  设 z_0 为函数 f(z) 的孤立奇点, 则 z_0 为 f(z) 的极点的充分必要条件是</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>66</td><td>2347.0s</td><td class="raw">其实你从这个势,你是极点化,那你肯定是一个M级极点,对不对?</td><td class="fixed">其实你从这个式子看，它是极点的话，那你肯定是一个 m 级极点，对不对？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">f(z) = \frac{b_m}{(z-z_0)^m} + \frac{b_{m-1}}{z-z_0} + b_m + b_{m+1}(z-z_0) + \quad (b_m \neq 0)
+
+于是 z_0 为 f(z) 的 m 级极点.
+
+定理4.18  z = z_0 为函数 f(z) 的 m 级极点的充分必要条件是 g(z) = \frac{1}{f(z)} 在 z_0 解析且以 z_0 为 m 级零点.
+
+定理4.19  设 z_0 为函数 f(z) 的孤立奇点，则 z_0 为 f(z) 的极点的充分必要条件是
+\lim_{z \to z_0} f(z) = \infty.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>67</td><td>2355.0s</td><td class="raw">M级极点化,很容易就会把这个极限确实设局权,但是为什么它的极限是不准的话,就能够得到它一定是不准的?</td><td class="fixed">求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>68</td><td>2460.8s</td><td class="raw">你是同学同学啊</td><td class="fixed">你是同学同学啊 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>69</td><td>2468.3s</td><td class="raw">所以他应该选</td><td class="fixed">所以他应该选 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>70</td><td>2471.2s</td><td class="raw">他肯定存在一点</td><td class="fixed">他肯定存在一点 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>71</td><td>2473.2s</td><td class="raw">他肯定是个MV</td><td class="fixed">他肯定是个MV <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>72</td><td>2490.0s</td><td class="raw">刚刚练习,多几点直上几节,他是五方散开,这一条一线,这两条一线,那么负一之二的几线,负一之二的几线,负一之二的一级节,一之二的二级节,一之二的二级节。</td><td class="fixed">求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^3-z+1}$ 的奇点，如果是极点，指出它的级数.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>73</td><td>2521.7s</td><td class="raw">为什么?因为负一是GNI级GNI一个屏包的一级零点,对吧?</td><td class="fixed">为什么？因为负一是分母的一级零点，对吧？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^2-z+1}$ 的奇点，如果是极点，指出它的级数.
+答案 由于 $\dfrac{1}{z^4-z^2-z+1}=\dfrac{1}{(z+1)(z-1)^2}$,
+所以：$z=-1$ 是函数的一级极点，
+$z=1$ 是函数的二级极点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>74</td><td>2528.7s</td><td class="raw">一是什么?一是GNI一个屏包级GNI的二级零点,对吧?</td><td class="fixed">一是什么？一是分母的二级零点，对吧？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^2-z+1}$ 的奇点，如果是极点，指出它的级数.
+答案 由于 $\dfrac{1}{z^4-z^2-z+1}=\dfrac{1}{(z+1)(z-1)^2}$,
+所以：$z=-1$ 是函数的一级极点，
+$z=1$ 是函数的二级极点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>75</td><td>2536.0s</td><td class="raw">所以是三分之一的二级级。</td><td class="fixed">所以是函数的二级极点。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">课堂练习
+求 $\dfrac{1}{z^4-z^2-z+1}$ 的奇点，如果是极点，指出它的级数.
+答案 由于 $\dfrac{1}{z^4-z^2-z+1}=\dfrac{1}{(z+1)(z-1)^2}$,
+所以：$z=-1$ 是函数的一级极点，
+$z=1$ 是函数的二级极点.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>76</td><td>2580.0s</td><td class="raw">那这个的话肯定是有无穷的负极价,如果欧洲党基础中还有无穷的纪念性的负极价,那我估计是有纪念性的负极价,还有纪念性的纪念性的负极价。</td><td class="fixed">那这个的话肯定是有无穷的负幂项，如果洛朗级数中含有无穷多个负幂项，那这个孤立奇点就称为本性奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">3. 本性奇点
+如果洛朗级数中含有无穷多个 $z-z_0$ 的负幂项，
+那末孤立奇点 $z_0$ 称为 $f(z)$ 的本性奇点。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>77</td><td>2591.1s</td><td class="raw">例如,一系列东西,它是有无穷,它的展开是有无穷的负极价。</td><td class="fixed">例如，一系列东西，它的展开是有无穷的负幂项。 <span class="badge">不确定</span></td><td>changed</td><td class="board">3. 本性奇点
+如果洛朗级数中含有无穷多个 $z-z_0$ 的负幂项，
+那末孤立奇点 $z_0$ 称为 $f(z)$ 的本性奇点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>78</td><td>2702.1s</td><td class="raw">你看,你现在的疾风还没上来,对不对?</td><td class="fixed">例4 函数 $\sin \frac{1}{z}$ 有些什么奇点，如果是极点，指出它的级。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\sin \frac{1}{z}$ 有些什么奇点，如果是极点，指出它的级。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>79</td><td>2705.4s</td><td class="raw">我来告诉你,你们的疾风还不够,有些疾风你们还不够上来,走,走,走,走,走,走,走</td><td class="fixed">例4 函数 $\sin \frac{1}{z}$ 有些什么奇点，如果是极点，指出它的级。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\sin \frac{1}{z}$ 有些什么奇点，如果是极点，指出它的级。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>80</td><td>2760.0s</td><td class="raw">这个是零,这个是正范,这是负力体和负力体</td><td class="fixed">这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>81</td><td>2765.0s</td><td class="raw">那我因为这个K板的话,它比零</td><td class="fixed">因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$， <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="same" data-changed="0" data-source="asr"><td>82</td><td>2768.0s</td><td class="raw">但是它求一个好处</td><td class="fixed">但是它求一个好处 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>83</td><td>2770.0s</td><td class="raw">郭蔡K板的话,它是负力体</td><td class="fixed">因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$， <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>84</td><td>2774.5s</td><td class="raw">它比一个负力的K包负力体</td><td class="fixed">因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$， <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>85</td><td>2776.5s</td><td class="raw">所以K板是赛季的一级零点</td><td class="fixed">所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>86</td><td>2781.5s</td><td class="raw">所以K板是赛季能力的一级级点</td><td class="fixed">所以 $z=k\pi$ 是 $\frac{1}{\sin z}$ 的一级极点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="same" data-changed="0" data-source="asr"><td>87</td><td>2847.7s</td><td class="raw">對他比較好</td><td class="fixed">对他比较好 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z=k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="same" data-changed="0" data-source="asr"><td>88</td><td>3120.0s</td><td class="raw">我们继续</td><td class="fixed">我们继续 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z=k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="same" data-changed="0" data-source="asr"><td>89</td><td>3145.0s</td><td class="raw">这个是起点</td><td class="fixed">这个是起点 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z=k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>90</td><td>3210.0s</td><td class="raw">就是衝兩次動,還是千方萬用的地圍提出來的,提出來的,譬如說,有一種我為了解,但是第二種比較難理解,好,這是起點的事情。</td><td class="fixed">例4 函数 1/sin z 有些什么奇点，如果是极点，指出它的级。解 函数的奇点是使 sin z = 0 的点，这些奇点是 z = kπ (k = 0, ±1, ±2, …)，是孤立奇点。因为 (sin z)&#x27;_{z=kπ} = cos z_{z=kπ} = (-1)^k ≠ 0，所以 z = kπ 是 sin z 的一级零点，即 1/sin z 的一级极点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 函数 $\frac{1}{\sin z}$ 有些什么奇点，如果是极点，指出它的级。
+解 函数的奇点是使 $\sin z = 0$ 的点，
+这些奇点是 $z = k\pi (k = 0, \pm 1, \pm 2 \cdots)$，是孤立奇点。
+因为 $(\sin z)&#x27;_{z=k\pi} = \cos z_{z=k\pi} = (-1)^k \neq 0$，
+所以 $z = k\pi$ 是 $\sin z$ 的一级零点，即 $\frac{1}{\sin z}$ 的一级极点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>91</td><td>3240.0s</td><td class="raw">好,界線零是一星減一除以界線高等二的極點,就是12的極點,不是,對嗎?</td><td class="fixed">问 z=0 是 (e^z-1)/z^2 的几级极点？ <span class="badge board">投影</span></td><td>changed</td><td class="board">例5 问 $z=0$ 是 $\frac{e^z-1}{z^2}$ 的 级极点吗？
+解 $\frac{e^z-1}{z^2}=\frac{1}{z^2}\left(\sum_{n=0}^{\infty}\frac{z^n}{n!}-1\right)$ 解析且 $\varphi(0)\neq 0$
+$=\frac{1}{z}+\frac{1}{2!}+\frac{z}{3!}+\cdots=\frac{1}{z}\varphi(z),$
+所以 $z=0$ 不是二级极点，而</td></tr><tr class="changed" data-changed="1" data-source="board"><td>92</td><td>3260.5s</td><td class="raw">你把它展開之後,它第一樣的界線積分它是一星級的極點。</td><td class="fixed">解 (e^z-1)/z^2 = (1/z^2)(∑_{n=0}^{∞} z^n/n! - 1)，解析且 φ(0)≠0，= 1/z + 1/2! + z/3! + … = (1/z)φ(z)，所以 z=0 不是二级极点，而 <span class="badge board">投影</span></td><td>changed</td><td class="board">例5 问 $z=0$ 是 $\frac{e^z-1}{z^2}$ 的 级极点吗？
+解 $\frac{e^z-1}{z^2}=\frac{1}{z^2}\left(\sum_{n=0}^{\infty}\frac{z^n}{n!}-1\right)$ 解析且 $\varphi(0)\neq 0$
+$=\frac{1}{z}+\frac{1}{2!}+\frac{z}{3!}+\cdots=\frac{1}{z}\varphi(z),$
+所以 $z=0$ 不是二级极点，而</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>93</td><td>3303.6s</td><td class="raw">這是過去極點本性和先知之性態。</td><td class="fixed">这是孤立奇点的分类及其性质。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">综上所述：
+
+| 孤立奇点 | 洛朗级数特点 | \(\lim_{z \to z_0} f(z)\) |
+|---|---|---|
+| 可去奇点 | 无负幂项 | 存在且为有限值 |
+| \(m\)级极点 | 含有限个负幂项
+关于\((z-z_0)\)的最高幂
+为\((z-z_0)^{-m}\) | \(\infty\) |
+| 本性奇点 | 含无穷多个负幂项 | |</td></tr><tr class="changed" data-changed="1" data-source="board"><td>94</td><td>3318.4s</td><td class="raw">第五,如果函數量計在無窮人眼,即可無窮的趨勢領域,</td><td class="fixed">二、函数在无穷远点的性态 1. 定义 如果函数 $f(z)$ 在无穷远点 $z=\infty$ 的去心 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、函数在无穷远点的性态
+1. 定义 如果函数 $f(z)$ 在无穷远点 $z=\infty$ 的去心
+邻域 $R&lt;z&lt;+\infty$ 内解析，则称点 $\infty$ 为 $f(z)$ 的孤
+立奇点.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>95</td><td>3325.2s</td><td class="raw">R小於計等魔小於計程度解析。</td><td class="fixed">邻域 $R&lt;|z|&lt;+\infty$ 内解析，则称点 $\infty$ 为 $f(z)$ 的孤立奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、函数在无穷远点的性态
+1. 定义 如果函数 $f(z)$ 在无穷远点 $z=\infty$ 的去心
+邻域 $R&lt;z&lt;+\infty$ 内解析，则称点 $\infty$ 为 $f(z)$ 的孤
+立奇点.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>96</td><td>3330.0s</td><td class="raw">则是无从违纪的孤立纪律,我们在第一章的时候,我们就说了无从远点的去心灵域怎么去定义它,我们当时就讲,你通过球体投影的话,地方被积变的一个去心灵域投影下来的话,就是无从远点的去心灵域,那么这个投影下来是一个圆的外国区域,</td><td class="fixed">则是无穷远点的孤立奇点。我们在第一章的时候，我们就说了无穷远点的去心邻域怎么去定义它，我们当时就讲，你通过球体投影的话，把平面上的一个去心邻域投影下来的话，就是无穷远点的去心邻域，那么这个投影下来是一个圆的外部区域。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、函数在无穷远点的性态
+1. 定义 如果函数 \(f(z)\) 在无穷远点 \(z = \infty\) 的去心
+邻域 \(R &lt; z &lt; +\infty\) 内解析，则称点 \(\infty\) 为 \(f(z)\) 的孤
+立奇点.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>97</td><td>3357.5s</td><td class="raw">就記得活大與大小</td><td class="fixed">就记得活大与大小 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">二、函数在无穷远点的性态
+1. 定义 如果函数 $f(z)$ 在无穷远点 $z=\infty$ 的去心
+邻域 $R&lt;|z|&lt;+\infty$ 内解析，则称点 $\infty$ 为 $f(z)$ 的孤
+立奇点.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>98</td><td>3512.4s</td><td class="raw">我看一看多少例子,LGN界平方解析成LGN二次生方,Wi-Fi二次生方,在扩充負面面內有什麼類型的企業,如果世界指數上級,扩充負面面的話,那就是說無窮包含技絕,我們剛才說無窮的企業,無窮內的話我們沒有講的,那這時候呢你就</td><td class="fixed">我们来看一个例子。函数 $f(z)=\frac{(z^2-1)(z-2)^2}{(\sin \pi z)^2}$ 在扩充复平面内是什么类型的奇点？如果是极点，指出它的级。扩充复平面的话，那就是说无穷远点也包含进去了；我们刚才说无穷远点，无穷远点的话我们还没有讲，那这时候呢你就…… <span class="badge board">投影</span></td><td>changed</td><td class="board">函数 $f(z)=\frac{(z^2-1)(z-2)^2}{(\sin \pi z)^2}$ 在扩充复平面内
+是什么类型的奇点？如果是极点，指出它的级。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>99</td><td>3540.1s</td><td class="raw">你就先考虑有限吧,搞不成,咱们就不考虑了。</td><td class="fixed">你就先考虑有限吧，搞不成，咱们就不考虑了。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>100</td><td>3544.1s</td><td class="raw">那这个时候,企业的话,也是准时,什么情况,这个就拉起来。</td><td class="fixed">那这个时候，企业的话，也是准时，什么情况，这个就拉起来。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>101</td><td>3549.1s</td><td class="raw">首先,第一,</td><td class="fixed">首先，第一， </td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>102</td><td>3600.6s</td><td class="raw">刚才讲的一级几点对吧,一级零点对不对,那我是上百叶山庄的几级零点,三级零点对吧。</td><td class="fixed">刚才讲的一级零点对吧，一级零点对不对，那我是上百叶山庄的几级零点，三级零点对吧。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>103</td><td>3660.4s</td><td class="raw">所以是他的三極零點,所以K是他的三極極點,當然K不等於最後一二</td><td class="fixed">所以是他的三极零点，所以K是他的三极极点，当然K不等于最后一二 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>104</td><td>3690.2s</td><td class="raw">好,问题,正规要划十八层的区域区域区别,正规,对吧?</td><td class="fixed">好，问题，正规要划十八层的区域区域区别，正规，对吧？ <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>105</td><td>3810.0s</td><td class="raw">你试MG里面的方式,比如说BID,GN,GNM之邦乘以2,MG里面GN,GNM之邦乘以BID,对吧?</td><td class="fixed">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点， <span class="badge board">投影</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>106</td><td>3819.5s</td><td class="raw">你试MG里面的方式,MG就等于GN,GNM之邦乘以BID,对吧?</td><td class="fixed">所以 $1$，$-1$ 是 $f(z)$ 的2级极点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>107</td><td>3831.7s</td><td class="raw">所以你少给它测试,对吧?所以很多东西就会消败了。</td><td class="fixed">当 $z=2$ 时，因为 <span class="badge board">投影</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>108</td><td>3850.7s</td><td class="raw">你知道,K的话,这些诊者就K了,不仅诊者,只要是诊者,都是他的意境里面,都是他的意境里面。</td><td class="fixed">$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$ <span class="badge board">投影</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>109</td><td>3870.1s</td><td class="raw">所以这些数点中处的一和负一二之外都是要记得三级节。</td><td class="fixed">所以这些数点中除了一和负一之外都是要记得三级节。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>110</td><td>3881.9s</td><td class="raw">所以一和负一是二级节,这个体验很难可理解。</td><td class="fixed">所以一和负一是二级节，这个体验很难可理解。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>111</td><td>3889.2s</td><td class="raw">那么为什么是二级节?</td><td class="fixed">那么为什么是2级极点？ </td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1$，$-1$ 为 级零点，
+所以 $1$，$-1$ 是 $f(z)$ 的2级极点.
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>112</td><td>3944.8s</td><td class="raw">他不是孤立群 他是群 但是他不是孤立群</td><td class="fixed">所以 $z=\infty$ 不是 $f(z)$ 的孤立奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1,-1$ 为一级零点，
+所以 $1,-1$ 是 $f(z)$ 的 2 级极点。
+
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4},$$
+那末 $z=2$ 是 $f(z)$ 的可去奇点。
+
+当 $z=\infty$ 时，因为 $k\to\infty$，
+所以 $z=\infty$ 不是 $f(z)$ 的孤立奇点。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>113</td><td>3953.7s</td><td class="raw">這個例子的話是不要這樣看</td><td class="fixed">这个例子的话是不要这样看。 <span class="badge">不确定</span></td><td>changed</td><td class="board">因 $z^2-1=(z-1)(z+1)$，以 $1,-1$ 为一级零点，
+所以 $1,-1$ 是 $f(z)$ 的 2 级极点。
+
+当 $z=2$ 时，因为
+$$\lim_{z\to 2} f(z) = \lim_{z\to 2} \frac{(z^2-1)(z-2)^4}{(\sin \pi z)^4} = \frac{3}{\pi^4},$$
+那末 $z=2$ 是 $f(z)$ 的可去奇点。
+
+当 $z=\infty$ 时，因为 $k\to\infty$，
+所以 $z=\infty$ 不是 $f(z)$ 的孤立奇点。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>114</td><td>4026.8s</td><td class="raw">临时拉车系列</td><td class="fixed">第 3 节 <span class="badge board">投影</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="changed" data-changed="1" data-source="board"><td>115</td><td>4050.1s</td><td class="raw">你是哪个主席</td><td class="fixed">函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型 <span class="badge board">投影</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>116</td><td>4053.1s</td><td class="raw">想不出来过</td><td class="fixed">想不出来过 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>117</td><td>4057.9s</td><td class="raw">到底是几点的本事</td><td class="fixed">到底是几点的本事 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>118</td><td>4060.9s</td><td class="raw">你展开的话你都不敢展开</td><td class="fixed">你展开的话你都不敢展开 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>119</td><td>4063.9s</td><td class="raw">想想这个</td><td class="fixed">想想这个 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>120</td><td>4065.9s</td><td class="raw">首先啊</td><td class="fixed">首先啊 </td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>121</td><td>4079.1s</td><td class="raw">我看一下这个名</td><td class="fixed">我看一下这个名 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>122</td><td>4110.0s</td><td class="raw">你这样看的话,可以得到的,这是什么?就是八一级谷。八一级的话,所以什么?所以零是什么?零是它的六级零点,是吧?所以是它的什么?六级级,对吧?</td><td class="fixed">你这样看的话，可以得到的，这是什么？就是八一级谷。八一级的话，所以什么？所以零是什么？零是它的六级零点，是吧？所以是它的什么？六级级，对吧？ <span class="badge">不确定</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>123</td><td>4170.0s</td><td class="raw">二黑牌,对吧,对吧,二黑牌</td><td class="fixed">二黑牌，对吧，对吧，二黑牌 <span class="badge">不确定</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>124</td><td>4177.7s</td><td class="raw">我们知道了,第一个二黑牌,对吧,他们简易为民</td><td class="fixed">我们知道了，第一个二黑牌，对吧，他们简易为民 <span class="badge">不确定</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>125</td><td>4322.3s</td><td class="raw">你这个题目啊 时间啊</td><td class="fixed">你这个题目啊 时间啊 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="changed" data-changed="1" data-source="board"><td>126</td><td>4329.4s</td><td class="raw">那我不想上这些</td><td class="fixed">第 3 节 函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型 <span class="badge board">投影</span></td><td>changed</td><td class="board">第 3 节
+
+函数 $f(x)=\frac{1}{2x-1}$ 的有限域奇点类型</td></tr><tr class="same" data-changed="0" data-source="asr"><td>127</td><td>4339.2s</td><td class="raw">你这个黑皮兄弟</td><td class="fixed">你这个黑皮兄弟 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">思考题
+确定函数 $f(z)=\frac{1}{z^{3}(e^{z}-1)}$ 的有限孤立奇点的类型。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>128</td><td>4410.0s</td><td class="raw">這一個某一個去世領域,名曉於自己的自己的某一天,簡單語言C,它就是歷史的某一天,必須先有這個C。</td><td class="fixed">设 $z_0$ 为 $f(z)$ 的一个孤立奇点；$z_0$ 的某去心邻域 $0&lt;|z-z_0|&lt;R$ 邻域内包含 $z_0$ 的任一条正向简单闭曲线 $C$。 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、留数的引入
+设 $z_0$ 为 $f(z)$ 的一个孤立奇点；
+$z_0$ 的某去心邻域 $0&lt;|z-z_0|&lt;R$
+邻域内包含 $z_0$ 的任一条正向简单闭曲线 $C$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>129</td><td>4470.1s</td><td class="raw">它也可以逐项积分</td><td class="fixed">它也可以逐项积分 </td><td>unchanged</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>130</td><td>4473.1s</td><td class="raw">秘书是一个收敛人类</td><td class="fixed">幂级数是一个收敛级数 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>131</td><td>4477.1s</td><td class="raw">这里面圆环绿里面</td><td class="fixed">这里面圆环域里面 </td><td>changed</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>132</td><td>4479.1s</td><td class="raw">我也可以逐项积分</td><td class="fixed">我也可以逐项积分 </td><td>unchanged</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>133</td><td>4482.1s</td><td class="raw">所以Mt、Nc的积分比G</td><td class="fixed">所以积分等于逐项积分的和 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>134</td><td>4486.1s</td><td class="raw">这个其实是我们关心的</td><td class="fixed">这个其实是我们关心的 </td><td>unchanged</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>135</td><td>4488.1s</td><td class="raw">我们说sine积分低</td><td class="fixed">积分 $\int f(z)dz$ <span class="badge board">投影</span></td><td>changed</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>136</td><td>4490.1s</td><td class="raw">沿着一个圆周积分</td><td class="fixed">沿着一个圆周积分 </td><td>unchanged</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>137</td><td>4493.1s</td><td class="raw">这就是我们关心的这个</td><td class="fixed">这就是我们关心的这个 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">积分 $\int f(z)dz$
+
+$= c_0 \int_C (z-z_0)^n dz + c_1 \int_C (z-z_0)^1 dz +$
+
+$+ \int_C c_0 dz + \int_C c_1 (z-z_0) dz + \quad + \int_C c_n (z-z_0)^n dz +$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>138</td><td>4590.2s</td><td class="raw">善尽分尽,不尽,你不用把过,还是每一项就算了,你只要把西负一这项就算了,就行了,这就算了,等于要精确地提取出西负一这项就行,是,负一项。</td><td class="fixed">积分 $\int f(z)dz$ $= c_{-1}\int (z-z_0)^{-1}dz + c_1\int (z-z_0)^1dz +$ $0$（高阶导数公式） $2\pi i$ $+ \int c_0dz + \int c_1(z-z_0)dz + \int c_n(z-z_0)^ndz +$ $0$（柯西定理） $= 2\pi i c_{-1}$ 洛朗级数中负幂项 $c_{-1}(z-z_0)^{-1}$ 的系数。你不用把每一项都算，只要把 $c_{-1}$ 这一项算出来就行了，等于要精确地提取出 $c_{-1}$ 这一项就行。 <span class="badge board">投影</span></td><td>changed</td><td class="board">积分 $\int f(z)dz$
+
+$= c_{-1}\int (z-z_0)^{-1}dz + c_1\int (z-z_0)^1dz +$
+
+$0$（高阶导数公式）    $2\pi i$
+
+$+ \int c_0dz + \int c_1(z-z_0)dz + \int c_n(z-z_0)^ndz +$
+
+$0$（柯西定理）
+
+$= 2\pi i c_{-1}$ 洛朗级数中负幂项 $c_{-1}(z-z_0)^{-1}$ 的系数</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>139</td><td>4620.0s</td><td class="raw">布朗接觸中複印下C-1技能進行的複一的這個系數,知道這個系數,C-1有200mgMgC頂進,那我這個C-1就不稱為什麼,也有200mgMgC頂進,稱為LG在進行的流數。</td><td class="fixed">洛朗级数中负幂项 c_{-1}(z-z_0)^{-1} 的系数，知道这个系数 c_{-1}，那这个 c_{-1} 就称为洛朗级数中的留数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">积分 $\int_C f(z)dz$
+
+$= c_0 \int_C (z-z_0)^0 dz + c_1 \int_C (z-z_0)^{-1} dz +$
+
+$0$（高阶导数公式）  $2\pi i$
+
+$+ \int_C c_1 dz + \int_C c_1 (z-z_0) dz + \int_C c_n (z-z_0)^n dz +$
+
+$0$（柯西定理）
+
+$= 2\pi i c_{-1}$  洛朗级数中负幂项 $c_{-1}(z-z_0)^{-1}$ 的系数</td></tr><tr class="changed" data-changed="1" data-source="board"><td>140</td><td>4770.0s</td><td class="raw">它是個舊的,蘇盲,對不對,新平裝舊的,它就是哪個舊地理,它就是我們世界學的哪個地理,什麼地理,它就是我們世界學的多個聯通區域的科系地理,對不對</td><td class="fixed">函数 $f(z)$ 在区域 $D$ 内除有限个孤立奇点 $z_1,z_2,\cdots,z_n$ 外处处解析，$C$ 是 $D$ 内包围诸奇点的一条正向简单闭曲线，那末 $$\int_C f(z)dz=2\pi i\sum_{k=1}^n \text{Res}[f(z),z_k].$$ 说明：留数定理将沿封闭曲线 $C$ 积分转化为求被积函数在 $C$ 内各孤立奇点处的留数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、利用留数求积分
+1.留数定理  函数 $f(z)$ 在区域 $D$ 内除有限个孤立奇点 $z_1,z_2,\cdots,z_n$ 外处处解析，$C$ 是 $D$ 内包围诸奇点的一条正向简单闭曲线，那末
+$$\int_C f(z)dz=2\pi i\sum_{k=1}^n \text{Res}[f(z),z_k].$$
+说明：留数定理将沿封闭曲线 $C$ 积分转化为求被积函数在 $C$ 内各孤立奇点处的留数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>141</td><td>4834.1s</td><td class="raw">證明,你看圖是吧,你這個C把這些人幫助了,對不對?</td><td class="fixed">证明：你看图，这个 C 把各奇点包围了，对不对？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、利用留数求积分
+1.留数定理  函数 $f(z)$ 在区域 $D$ 内除有限个孤立奇点 $z_1,z_2,\cdots,z_n$ 外处处解析，$C$ 是 $D$ 内包围诸奇点的一条正向简单闭曲线，那末
+$$\int_C f(z)dz=2\pi i\sum_{k=1}^n \text{Res}[f(z),z_k].$$
+说明：留数定理将沿封闭曲线 $C$ 积分转化为求被积函数在 $C$ 内各孤立奇点处的留数。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>142</td><td>4840.1s</td><td class="raw">看我可以把做洛岡的小園中,分別把這些人幫助,對不對?</td><td class="fixed">证 如图，\[\int f(z)dz =\] 我们可以把大区域分成若干个小圆，分别把每个小圆上的积分算出来，对不对？ <span class="badge">不确定</span> <span class="badge board">投影</span></td><td>changed</td><td class="board">证 如图
+\[
+\int f(z)dz =
+\]
+（右侧示意图中可见标注：C、D、内部若干小圆）</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>143</td><td>4848.4s</td><td class="raw">然後由多年區的科技地理告訴我們,在C上的積分,就有於這些小園中的積分制度了,是吧?</td><td class="fixed">然后由多连通区域的柯西积分定理告诉我们，在 \(C\) 上的积分，就等于这些小圆上的积分之和，是吧？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">证 如图
+\[
+\int_{C} f(z)dz = \int_{C_1} f(z)dz + \int_{C_2} f(z)dz + \cdots + \int_{C_n} f(z)dz
+\]
+两边同时除以 \(2\pi i\) 得
+\[
+\frac{1}{2\pi i}\int_{C_1} f(z)dz + \frac{1}{2\pi i}\int_{C_2} f(z)dz + \cdots + \frac{1}{2\pi i}\int_{C_n} f(z)dz
+\]
+\[
+= \text{Res}[f(z),z_1] + \text{Res}[f(z),z_2] + \cdots + \text{Res}[f(z),z_n]
+\]
+\[
+= \sum_{k=1}^{n} \text{Res}[f(z),z_k] \quad \text{即可得.} \qquad [\text{证毕}]
+\]
+（右侧图注：C、D、\(z_1\)、\(z_2\)、\(z_3\)）</td></tr><tr class="same" data-changed="0" data-source="asr"><td>144</td><td>4857.4s</td><td class="raw">所以LGC也就是LGC</td><td class="fixed">所以LGC也就是LGC <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">证 如图
+\[
+\int_{C} f(z)dz = \int_{C_1} f(z)dz + \int_{C_2} f(z)dz + \cdots + \int_{C_n} f(z)dz
+\]
+两边同时除以 \(2\pi i\) 得
+\[
+\frac{1}{2\pi i}\int_{C_1} f(z)dz + \frac{1}{2\pi i}\int_{C_2} f(z)dz + \cdots + \frac{1}{2\pi i}\int_{C_n} f(z)dz
+\]
+\[
+= \text{Res}[f(z),z_1] + \text{Res}[f(z),z_2] + \cdots + \text{Res}[f(z),z_n]
+\]
+\[
+= \sum_{k=1}^{n} \text{Res}[f(z),z_k] \quad \text{即可得.} \qquad [\text{证毕}]
+\]
+（右侧图注：C、D、\(z_1\)、\(z_2\)、\(z_3\)）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>145</td><td>4950.3s</td><td class="raw">M级级点的话,乘以一个纪念纪念M之光之后,你升级,也是个纪念,对吧,本性级点的话,你没有办法,等于它本质上是一个化学,对吧,你没有办法,你去补救它,去补救它,谁叫本性级点,好,那么我,如果纪念为纪念的话,换作为一个无下级的纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪念纪</td><td class="fixed">如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$。如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$。如果 $z_0$ 为 $f(z)$ 的 <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>146</td><td>4980.6s</td><td class="raw">几点的话我只能去算</td><td class="fixed">如果算 n 级极点的话，就要用这个公式来算。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>147</td><td>4994.9s</td><td class="raw">如果算M级几点的话就算了</td><td class="fixed">如果算 n 级极点的话，就要用这个公式来算。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>148</td><td>5010.3s</td><td class="raw">2比1 一个罗比射</td><td class="fixed">这里有一个计算规则。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>149</td><td>5015.3s</td><td class="raw">这个应该要记得2比1</td><td class="fixed">这个公式应该要记得。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>150</td><td>5019.3s</td><td class="raw">接</td><td class="fixed">接 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>151</td><td>5040.0s</td><td class="raw">N5是系列复来后,加2,系列复1,系列复0,然后是你,你怎么把系列复来后这项精确的奇迹出来,你怎么办,我两边同时,系列复来后,然后是你,然后这边变成什么,系列复来后,</td><td class="fixed">如果 z_0 为 f(z) 的 n 级极点，那么 Res[f(z),z_0]=1/(n-1)! lim_{z→z_0} d^{n-1}/dz^{n-1}[(z-z_0)^n f(z)]。 <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>152</td><td>5063.3s</td><td class="raw">一直加 加 四个不一 第四个不一 第四个不二</td><td class="fixed">2.留数的计算方法 <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>153</td><td>5068.3s</td><td class="raw">还不简易 十七方</td><td class="fixed">还不简易 十七方 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>154</td><td>5072.0s</td><td class="raw">然后没准备到CPU提取</td><td class="fixed">(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$. <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>155</td><td>5074.6s</td><td class="raw">我们之前证明那个什么快乐短暂时或者说到短暂时微信的时候怎么证</td><td class="fixed">(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则 <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>156</td><td>5082.0s</td><td class="raw">CPU我可以直接算对不对</td><td class="fixed">定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末 <span class="badge board">投影</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>157</td><td>5084.4s</td><td class="raw">它没准备</td><td class="fixed">它没准备 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>158</td><td>5086.4s</td><td class="raw">怎么办</td><td class="fixed">怎么办 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>159</td><td>5090.6s</td><td class="raw">球打是吧</td><td class="fixed">球打是吧 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>160</td><td>5092.6s</td><td class="raw">球几接到</td><td class="fixed">球几接到 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>161</td><td>5096.3s</td><td class="raw">球M91接到</td><td class="fixed">球M91接到 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>162</td><td>5106.5s</td><td class="raw">我今天知道球完之后,去这个游戏会比较便宜的阶层,才有吸附力</td><td class="fixed">我今天知道球完之后,去这个游戏会比较便宜的阶层,才有吸附力 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>163</td><td>5126.0s</td><td class="raw">所以,如果</td><td class="fixed">所以,如果 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="same" data-changed="0" data-source="asr"><td>164</td><td>5130.0s</td><td class="raw">那么这个流速,等于G也进了N之八,前沿不进,</td><td class="fixed">那么这个流速,等于G也进了N之八,前沿不进, <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>165</td><td>5139.7s</td><td class="raw">只能说从N体移移到G,G区之离,然后再处于N体移的阶层,就这样的一个方式,这样的方式。</td><td class="fixed">也就是说，先乘以 $(z-z_0)^n$，再求 $n-1$ 阶导数，然后取 $z\to z_0$ 的极限，最后除以 $(n-1)!$，就按这样的方式计算。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">2.留数的计算方法
+(1) 如果 $z_0$ 为 $f(z)$ 的可去奇点，则 $\operatorname{Res}[f(z),z_0]=0$.
+(2) 如果 $z_0$ 为 $f(z)$ 的本性奇点，则需将 $f(z)$ 展开成洛朗级数求 $c_{-1}$.
+(3) 如果 $z_0$ 为 $f(z)$ 的极点，则有如下计算规则
+定理 如果 $z_0$ 为 $f(z)$ 的 $n$ 级极点，那末
+$\operatorname{Res}[f(z),z_0]=\frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$.</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>166</td><td>5171.5s</td><td class="raw">就这样的东西</td><td class="fixed">就这样的东西。 <span class="badge">不确定</span></td><td>changed</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 一级极点，那么
+$$\mathrm{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>167</td><td>5175.9s</td><td class="raw">如果是一级计划的话</td><td class="fixed">如果是一级极点的话， <span class="badge infer">推理</span></td><td>changed</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 一级极点，那么
+$$\mathrm{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>168</td><td>5183.8s</td><td class="raw">一级计划</td><td class="fixed">一级计划 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 一级极点，那么
+$$\mathrm{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>169</td><td>5220.0s</td><td class="raw">如果发一线你不点名,阻塞一线你不点名,阻塞一线你不点名,那么在这种情况下,这个自营是它的什么线,这个是它的一级纪念创,一级纪念创,那么我这里面要用这个一级纪念创,那么这个时候它留住的发一线除以阻塞一线。</td><td class="fixed">如果 z_0 为 f(z) 的一级极点，那么在这种情况下，这个 z_0 是它的一级极点，一级极点，那么我这里面要用这个一级极点，那么这个时候它的留数等于 lim_{z→z_0}(z-z_0)f(z)。 <span class="badge board">投影</span></td><td>changed</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 级极点，那末
+$$\operatorname{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$
+
+推论2 设 $f(z)=\frac{\varphi(z)}{\psi(z)},\varphi(z)$ 及 $\psi(z)$ 在 $z_0$ 都解析，
+如果 $\varphi(z_0)\neq 0,\psi(z_0)=0,\psi&#x27;(z_0)\neq 0,$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>170</td><td>5250.0s</td><td class="raw">这个定义其实没有必要出现,我们这个定义太多了,其实不用了,我们福愿上没有什么东西,所有的定义都可以用科学定义这个,那么流动的话就是科学定义这个东西,所以我们福愿上没有太多东西,这定义太瑟碎了,它是一个保护性定义,它就是说把这种情况分析得精确了,然后给你,为了让你决定</td><td class="fixed">这个定义其实没有必要出现，我们这个定义太多了，其实不用了，我们复变上没有什么东西，所有的定义都可以用这个定义，那么留数的话就是……这个东西，所以我们复变上没有太多东西，这定义太碎了，它是一个保护性定义，它就是说把这种情况分析得精确了，然后给你，为了让你记住。 <span class="badge">不确定</span></td><td>changed</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 级极点, 那末
+$$\operatorname{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$
+
+推论2 设 $f(z)=\frac{\varphi(z)}{\psi(z)},\varphi(z)$ 及 $\psi(z)$ 在 $z_0$ 都解析,
+如果 $\varphi(z_0)\neq 0,\psi(z_0)=0,\psi&#x27;(z_0)\neq 0$,那末 $z_0$ 为
+$f(z)$ 的一级极点, 且有 $$\operatorname{Res}[f(z),z_0]=\frac{\varphi(z_0)}{\psi&#x27;(z_0)}.$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>171</td><td>5462.5s</td><td class="raw">所以這個例子我要證明它的使命,在正部醫術裡說,其實你醫術的話直接把全體進行,對不對?</td><td class="fixed">推论1 如果 $z_0$ 为 $f(z)$ 的一级极点，那么 $$\operatorname{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$ <span class="badge board">投影</span></td><td>changed</td><td class="board">推论1 如果 $z_0$ 为 $f(z)$ 的 级极点, 那么
+$$\operatorname{Res}[f(z),z_0]=\lim_{z\to z_0}(z-z_0)f(z).$$
+
+推论2 设 $f(z)=\frac{\varphi(z)}{\psi(z)},\varphi(z)$ 及 $\psi(z)$ 在 $z_0$ 都解析,
+如果 $\varphi(z_0)\neq 0,\psi(z_0)=0,\psi&#x27;(z_0)\neq 0$,那么 $z_0$ 为
+$f(z)$ 的一级极点, 且有 $$\operatorname{Res}[f(z),z_0]=\frac{\varphi(z_0)}{\psi&#x27;(z_0)}.$$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>172</td><td>5692.1s</td><td class="raw">就是你这里面我身高也不好</td><td class="fixed">就是你这里面我身高也不好 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">说明 1. 在实际计算中应灵活运用计算规则.
+如 $z_0$ 为 $m$ 级极点，当 $m$ 较大而导数又难以计算时，
+可直接展开洛朗级数求 $c_{-1}$ 来计算留数.
+2. 在应用极点处留数计算公式时，一般不要将 $n$
+取得比实际的级数高. 但有时把 $n$ 取得比实际的
+级数高反而使计算方便. 如上例取 $n=6$：
+$$\mathrm{Res}[f(z),0]=\frac{1}{(6-1)!}\lim_{z\to 0}\frac{\mathrm{d}^5}{\mathrm{d}z^5}\left[z^6\cdot\frac{z-\sin z}{z^6}\right]$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>173</td><td>5733.6s</td><td class="raw">或者说他陆臣介入之后,整个之后再从世界上再从世子阶层过来。可惜。但是我觉得直接打开就行。</td><td class="fixed">练习 求 $f(z)=e^{\frac{1}{z}}$ 在 $z=0$ 的留数。答案：$z=0$ 是 $f(z)$ 的本性奇点，所以 $\mathrm{Res}[f(z),0]=c_{-1}$。 <span class="badge">不确定</span> <span class="badge board">投影</span></td><td>changed</td><td class="board">练习 求 $f(z)=e^{\frac{1}{z}}$ 在 $z=0$ 的留数.
+答案：$z=0$ 是 $f(z)$ 的四级极点.
+所以 $\mathrm{Res}[f(z),0]=c_{-1}$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>174</td><td>5746.8s</td><td class="raw">这个的话就伤你了,这个。这个它是本季期间的,本季期间一般来讲确实没有发生。</td><td class="fixed">这个的话，\(z=0\) 是 \(f(z)\) 的本性奇点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例3 求函数 \(f(z)=e^{\frac{1}{z}}\) 在 \(z=0\) 处的留数.
+解 \(z=0\) 是 \(f(z)\) 的本性奇点，且
+\(f(z)=e^{\frac{1}{z}}=e\cdot e^{\frac{1}{z}}\)
+\(=(1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots)(1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots+\frac{1}{n!z^n}+\cdots)\)</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>175</td><td>5753.7s</td><td class="raw">那你就找阿叔展开一下,看一下,我看一下他的西规是多少好。</td><td class="fixed">那你就找洛朗展开看一下，看一下它的 \(C_{-1}\) 是多少。 <span class="badge infer">推理</span></td><td>changed</td><td class="board">例3 求函数 \(f(z)=e^{\frac{1}{z}}\) 在 \(z=0\) 处的留数.
+解 \(z=0\) 是 \(f(z)\) 的本性奇点，且
+\(f(z)=e^{\frac{1}{z}}=e\cdot e^{\frac{1}{z}}\)
+\(=(1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots)(1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots+\frac{1}{n!z^n}+\cdots)\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>176</td><td>5761.0s</td><td class="raw">1C的话,这个是乘以1个计分机,然后把它同时转开,然后你看一下这个C,C-1的系数型,对不对,你C-1的话,这就是每个什么N-1的计分机,这个N-1是个什么,N-1的计分机,N-1的计分机,也是这样,下一个计分机。</td><td class="fixed">\(f(z)=e^{\frac{1}{z}}=e\cdot e^{\frac{1}{z}}=(1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots)(1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots+\frac{1}{n!z^n}+\cdots)\)，然后你看一下 \(C_{-1}\) 的系数，对不对？\(C_{-1}\) 的话，这就是每个 \(\frac{1}{(n-1)!}\) 乘 \(\frac{1}{z^{n-1}}\)，下一个 \(\frac{1}{n!z^n}\)。 <span class="badge board">投影</span></td><td>changed</td><td class="board">例3 求函数 \(f(z)=e^{\frac{1}{z}}\) 在 \(z=0\) 处的留数.
+解 \(z=0\) 是 \(f(z)\) 的本性奇点，且
+\(f(z)=e^{\frac{1}{z}}=e\cdot e^{\frac{1}{z}}\)
+\(=(1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots)(1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots+\frac{1}{n!z^n}+\cdots)\)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>177</td><td>6123.5s</td><td class="raw">好,我们继续了</td><td class="fixed">好,我们继续了 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例3 求函数 \(f(z)=e^{z+\frac{1}{z}}\) 在 \(z=0\) 处的留数.
+解 \(z=0\) 是 \(f(z)\) 的本性奇点，且
+\(f(z)=e^{z+\frac{1}{z}}=e^z\cdot e^{\frac{1}{z}}\)
+\(=(1+z+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots)(1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots+\frac{1}{n!z^n}+\cdots)\)
+\(0&lt;|z|&lt;\infty\)
+相乘后 \(c_{-1}\) 为
+\(c_{-1}=1+\frac{1}{2!}+\frac{1}{2!3!}+\cdots+\frac{1}{(n-1)!n!}+\cdots\)
+于是 \(\mathrm{Res}(f(z),0)=1+\frac{1}{2!}+\frac{1}{2!3!}+\cdots+\frac{1}{(n-1)!n!}+\cdots\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>178</td><td>6142.1s</td><td class="raw">好,记得节目,记得评判,请记得评判加上我们的遗迹</td><td class="fixed">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$ <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="same" data-changed="0" data-source="asr"><td>179</td><td>6146.1s</td><td class="raw">记得火灯</td><td class="fixed">记得火灯 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="same" data-changed="0" data-source="asr"><td>180</td><td>6148.1s</td><td class="raw">那其实这个</td><td class="fixed">那其实这个 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="same" data-changed="0" data-source="asr"><td>181</td><td>6150.0s</td><td class="raw">这个话其实它是一个二语的东西</td><td class="fixed">这个话其实它是一个二语的东西 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="same" data-changed="0" data-source="asr"><td>182</td><td>6167.1s</td><td class="raw">它说呢</td><td class="fixed">它说呢 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="changed" data-changed="1" data-source="board"><td>183</td><td>6168.5s</td><td class="raw">尽是它的二语</td><td class="fixed">由 $\int \frac{e^z}{z^2(z^2+9)} = $ <span class="badge board">投影</span></td><td>changed</td><td class="board">例4 计算积分 $\int \frac{e^z}{z^2(z^2+9)} dz$
+解 函数 $\frac{e^z}{z^2(z^2+9)}$ 在 $|z| \le 2$ 内只有 一个 级极点 $z=0$,
+由 $\int \frac{e^z}{z^2(z^2+9)} = $</td></tr><tr class="changed" data-changed="1" data-source="board"><td>184</td><td>6244.8s</td><td class="raw">无穷元点投入。第一,是函数要记载圆圆域,记得罗、巴尔拉、小圆这种程度的体系,对吧?</td><td class="fixed">二、在无穷远点的留数。1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析， <span class="badge board">投影</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，
+\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>185</td><td>6258.6s</td><td class="raw">我刚才讲的,第一个在讲的。那么这个时候,无穷元点是它的什么?孤立级,是它的孤立级。</td><td class="fixed">那么这个时候，无穷远点是它的什么？孤立奇点，是它的孤立奇点。 <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，
+\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，</td></tr><tr class="changed" data-changed="1" data-source="board"><td>186</td><td>6267.6s</td><td class="raw">那么C为圆圆域。</td><td class="fixed">\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线， <span class="badge board">投影</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，
+\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，</td></tr><tr class="changed" data-changed="1" data-source="board"><td>187</td><td>6330.0s</td><td class="raw">我觉得最像的应该是所有人</td><td class="fixed">二、在无穷远点的留数 <span class="badge board">投影</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \(\frac{1}{2\pi i}\oint_C f(z)dz\) 的值与 \(C\) 无关，则称此定值为 \(f(z)\) 在 \(\infty\) 点的留数，
+记作 \(\text{Res}[f(z),\infty] = \frac{1}{2\pi i}\oint_C f(z)dz\)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>188</td><td>6343.8s</td><td class="raw">如果以亚裔为新产权的作用</td><td class="fixed">如果以亚裔为新产权的作用 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \(\frac{1}{2\pi i}\oint_C f(z)dz\) 的值与 \(C\) 无关，则称此定值为 \(f(z)\) 在 \(\infty\) 点的留数，
+记作 \(\text{Res}[f(z),\infty] = \frac{1}{2\pi i}\oint_C f(z)dz\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>189</td><td>6356.9s</td><td class="raw">一般的以民为新产权的作用</td><td class="fixed">记作 \(\text{Res}[f(z),\infty] = \frac{1}{2\pi i}\oint_C f(z)dz\) <span class="badge board">投影</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \(\frac{1}{2\pi i}\oint_C f(z)dz\) 的值与 \(C\) 无关，则称此定值为 \(f(z)\) 在 \(\infty\) 点的留数，
+记作 \(\text{Res}[f(z),\infty] = \frac{1}{2\pi i}\oint_C f(z)dz\)</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>190</td><td>6421.6s</td><td class="raw">主張幾分的話,吸附力的一項,它就是以靈為心展開的過冷極處。</td><td class="fixed">这个积分的话，注意积分路线取顺时针方向，它就是以原点为心展开的洛朗级数中负一次幂项的系数，等于负的 c_{-1}。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \(\frac{1}{2\pi i} \oint_C f(z) dz\) 的值与 \(C\) 无关，则称此定值为 \(f(z)\) 在 \(\infty\) 点的留数，
+记作 \(\text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz\)
+注意积分路线取顺时针方向
+\(= -c_{-1}\)</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>191</td><td>6480.0s</td><td class="raw">沿著邊界走,區域在左邊,對吧。對於你這個,這個膜帶要沿著外圍去,對吧。你是順著那邊走的話,你的區域才在左邊,對不對。你是順著那邊走的話,你的區域才在左邊,對。所以它是要降低。這是五位號,所以是蟹類。</td><td class="fixed">沿边界走，区域在左边，对吧。对于这个，这个积分路径要沿着外围去，对吧。你是顺着那边走的话，你的区域才在左边，对不对。你是顺着那边走的话，你的区域才在左边，对。所以它是要取负号，这是负号，所以是负的。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 \(f(z)\) 在圆环域 \(R &lt; |z| &lt; +\infty\) 内解析，\(C\) 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \(\frac{1}{2\pi i} \oint_C f(z)dz\) 的值与 \(C\) 无关，则称此定值为 \(f(z)\) 在 \(\infty\) 点的留数，
+记作 \(\text{Res}[f(z),\infty] = \frac{1}{2\pi i} \oint_C f(z)dz = -\frac{1}{2\pi i} \oint_{C^-} f(z)dz\)
+注意积分路线取顺时针方向
+说明
+\(= -c_{-1}\)</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>192</td><td>6519.7s</td><td class="raw">而且我这里面还说了些什么,其实不仅以宁为心胀,但也不仅仅是以这个有助于父的心腹力,不仅是这样,只要你这个心在这个阿布里面,是不是宁,都无所谓,这是宁对吧?</td><td class="fixed">而且我这里面还说了些什么，其实不仅以原点为圆心，但也不仅仅是以这个有助于负向的简单闭曲线，不仅是这样，只要你这个曲线在这个圆环域里面，是不是原点，都无所谓，这是原点对吧？ <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>193</td><td>6540.0s</td><td class="raw">只要你再看阿多瑞克,你進入了新的化,展開成洛朗極度化固的C4E,所以你得先展開洛朗極度化,這個C4E都相同。</td><td class="fixed">只要你在这个圆环域内，你进入了新的圆环域，展开成洛朗级数，所以你得先展开洛朗级数，这个留数都相同。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>194</td><td>6575.4s</td><td class="raw">因為你這個習慣,C點進行分之一,C只要把這裡發力給你,它發力給你,這是無窮約理做的手術,所以注意它定義。</td><td class="fixed">因为你这个积分，2πi分之一，只要把这里算出来，它算出来，这是无穷远点留数的定义，所以注意它定义。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>195</td><td>6601.3s</td><td class="raw">所以我们今天学了很多新的定义,但是没有学到新的内容,学了很多新的概念,但是没有什么新的内容。</td><td class="fixed">所以我们今天学了很多新的定义，但是没有学到新的内容，学了很多新的概念，但是没有什么新的内容。 </td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>196</td><td>6609.3s</td><td class="raw">定义看起来很高,你看现在的营销,以前说元宇宙,你看营销的东西,对不对?</td><td class="fixed">定义看起来很高，你看现在的营销，以前说元宇宙，你看营销的东西，对不对？ </td><td>changed</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="same" data-changed="0" data-source="asr"><td>197</td><td>6626.7s</td><td class="raw">你要有新的东西来出来。</td><td class="fixed">你要有新的东西来出来。 </td><td>unchanged</td><td class="board">二、在无穷远点的留数
+1. 定义 设函数 f(z) 在圆环域 R &lt; |z| &lt; +∞ 内解析，C 为圆环域内绕原点的任何一条负向简单闭曲线，那末积分 \frac{1}{2\pi i} \oint_C f(z) dz 的值与 C 无关，则称此定值为 f(z) 在 ∞ 点的留数，
+记作 \text{Res}[f(z), \infty] = \frac{1}{2\pi i} \oint_C f(z) dz = -\frac{1}{2\pi i} \oint_{C^-} f(z) dz
+注意积分路线取顺时针方向
+说明 \text{Res}[f(z), \infty] = -c_{-1}
+= -c_{-1}</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>198</td><td>6750.5s</td><td class="raw">所以今天这次课学我们之后,大家基本上所有的心愿都算了,基本上所有的心愿都算了。</td><td class="fixed">所以今天这次课学完，我们之后，大家基本上所有的习题都会算了，基本上所有的习题都会算了。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">说明：由定理得
+\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\]
+\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\]
+\[= -2\pi i \operatorname{Res}[f(z), \infty].\]</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>199</td><td>6766.7s</td><td class="raw">所以让这些流入之河里,父母的这个河里,而不在无数,而不在无数里面流出。</td><td class="fixed">所以让这些留数之和等于，负的无穷远点留数，而不在无穷远点里面流出。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">说明：由定理得
+\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\]
+\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\]
+\[= -2\pi i \operatorname{Res}[f(z), \infty].\]</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>200</td><td>6773.3s</td><td class="raw">这些流入之河里。</td><td class="fixed">这些留数之和。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">说明：由定理得
+\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\]
+\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\]
+\[= -2\pi i \operatorname{Res}[f(z), \infty].\]</td></tr><tr class="changed" data-changed="1" data-source="board"><td>201</td><td>6870.0s</td><td class="raw">順手的後面寫個點名,手裡的目標出來,順手寫個點名,手裡的目標出來,因為什麼,這是你所說的真理,</td><td class="fixed">由定理得，\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\] <span class="badge board">投影</span></td><td>changed</td><td class="board">说明：由定理得
+\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\]
+\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\]
+\[= -2\pi i \operatorname{Res}[f(z), \infty].\]
+计算积分 \[\oint_C f(z) \mathrm{d}z \longrightarrow \text{计算无穷远点的留数}.\]
+优点：使计算积分进一步得到简化.
+（避免了计算诸有限点处的留数）</td></tr><tr class="changed" data-changed="1" data-source="board"><td>202</td><td>6884.6s</td><td class="raw">不然你現在用這個的話,你這個算,你沒有看上去,會不會說我低估你們的算法,你沒有深入的目標,你算不出來,而你狠狠的算錯,那怎麼辦?</td><td class="fixed">\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\] \[= -2\pi i \operatorname{Res}[f(z), \infty].\] 计算积分 \[\oint_C f(z) \mathrm{d}z \longrightarrow \text{计算无穷远点的留数}.\] 优点：使计算积分进一步得到简化.（避免了计算诸有限点处的留数） <span class="badge board">投影</span></td><td>changed</td><td class="board">说明：由定理得
+\[\sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] = -\operatorname{Res}[f(z), \infty],\]
+\[\oint_C f(z) \mathrm{d}z = 2\pi i \sum_{k=1}^{n} \operatorname{Res}[f(z), z_k] \quad (\text{留数定理})\]
+\[= -2\pi i \operatorname{Res}[f(z), \infty].\]
+计算积分 \[\oint_C f(z) \mathrm{d}z \longrightarrow \text{计算无穷远点的留数}.\]
+优点：使计算积分进一步得到简化.
+（避免了计算诸有限点处的留数）</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>203</td><td>6931.8s</td><td class="raw">所以它在這個圓的外部區域裡面,展開的話,它的係數,這個c-1到底是多少呢?</td><td class="fixed">所以它在这个圆的外部区域里面，展开的话，它的系数，这个 c_{-1} 到底是多少呢？ </td><td>changed</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>204</td><td>6942.2s</td><td class="raw">你在這個外部區域,基本上從圓的外部區域裡面,你展開這麼展,你要注意一下這個時候,展開以寧為心的,以寧為心。</td><td class="fixed">你在这个外部区域，基本上从圆的外部区域里面，你展开，你要注意一下这个时候，展开以零为心的，以零为心。 </td><td>changed</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>205</td><td>6960.0s</td><td class="raw">这种几率分辨的模式,小绿的</td><td class="fixed">这种几率分辨的模式，小绿的 <span class="badge">不确定</span></td><td>changed</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="same" data-changed="0" data-source="asr"><td>206</td><td>6969.3s</td><td class="raw">怎么讲</td><td class="fixed">怎么讲 </td><td>unchanged</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="same" data-changed="0" data-source="asr"><td>207</td><td>6970.3s</td><td class="raw">我看一下</td><td class="fixed">我看一下 </td><td>unchanged</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>208</td><td>6972.6s</td><td class="raw">飞翼函数,整个里面其实是6的</td><td class="fixed">被积函数，整个里面其实是6的 <span class="badge">不确定</span></td><td>changed</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="same" data-changed="0" data-source="asr"><td>209</td><td>6977.6s</td><td class="raw">一般来讲是6的,不是扩子</td><td class="fixed">一般来讲是6的,不是扩子 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{15}}{(z^2+1)^2(z^4+2)^3} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2}\, e^{i\frac{\pi+2k\pi}{4}} \ (k=0,1,2,3) \quad z_4=i, z_5=-i, z_6=\infty,
+\]
+由于</td></tr><tr class="same" data-changed="0" data-source="asr"><td>210</td><td>7020.6s</td><td class="raw">所以你以寧為心,在這個魔大壓的把西規那樣全回來就行了。</td><td class="fixed">所以你以宁为心,在这个魔大压的把西规那样全回来就行了。 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例6 计算积分
+\[
+\int \frac{z^{16}}{(z^2+1)(z^4+2)} dz
+\]
+解 被积函数 \(f(z)\) 在整个复平面上有7个孤立奇点：
+\[
+z_k = \sqrt[4]{2} e^{i\frac{2k+1}{4}\pi} \quad (k=0,1,2,3), \quad z_4 = i, \quad z_5 = -i, \quad z_6 = \infty,
+\]
+前6个奇点均在积分区域内，由留数定理
+\[
+\int \frac{z^{16}}{(z^2+1)(z^4+2)} dz = 2\pi i \sum_{k=0}^{5} \operatorname{Res}(f(z), z_k)
+\]</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>211</td><td>7031.8s</td><td class="raw">你注意到了嗎?</td><td class="fixed">你注意到了吗？ </td><td>changed</td><td class="board">可转化为$f(z)$在$\infty$点的留数，由于
+$f(z)=\frac{1}{z^3(1+\frac{1}{z^2})(1+\frac{2}{z^2})}$
+$=\frac{1}{z^3}(1-\frac{1}{z^2}+\frac{1}{z^4}-\cdots)(1-\frac{2}{z^2}+\frac{4}{z^4}-\cdots)$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>212</td><td>7038.3s</td><td class="raw">自分之一的魔是小於一的,自分之一的魔是小於一的。</td><td class="fixed">z分之一的模是小于一的，z分之一的模是小于一的。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">可转化为$f(z)$在$\infty$点的留数，由于
+$f(z)=\frac{1}{z^3(1+\frac{1}{z^2})(1+\frac{2}{z^2})}$
+$=\frac{1}{z^3}(1-\frac{1}{z^2}+\frac{1}{z^4}-\cdots)(1-\frac{2}{z^2}+\frac{4}{z^4}-\cdots)$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>213</td><td>7042.8s</td><td class="raw">所以把它取下來。</td><td class="fixed">所以把它取下来。 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">可转化为$f(z)$在$\infty$点的留数，由于
+$f(z)=\frac{1}{z^3(1+\frac{1}{z^2})(1+\frac{2}{z^2})}$
+$=\frac{1}{z^3}(1-\frac{1}{z^2}+\frac{1}{z^4}-\cdots)(1-\frac{2}{z^2}+\frac{4}{z^4}-\cdots)$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>214</td><td>7044.3s</td><td class="raw">所以這底下的,一家自治方中之一,一家自治方中之二和三方,自分之一。</td><td class="fixed">所以这底下的，1加z方分之一，1加z方分之二，z分之一。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">可转化为$f(z)$在$\infty$点的留数，由于
+$f(z)=\frac{1}{z^3(1+\frac{1}{z^2})(1+\frac{2}{z^2})}$
+$=\frac{1}{z^3}(1-\frac{1}{z^2}+\frac{1}{z^4}-\cdots)(1-\frac{2}{z^2}+\frac{4}{z^4}-\cdots)$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>215</td><td>7050.6s</td><td class="raw">要想办法,计分机这样的一个形式,把它切换了,计分机这里面要写错,这里面要写错,这后面才能写错,所以这时候你发现什么?计分机全续数都在做,所以它流速是比较精确的,这个CVNR401,所以它不需要也做得比较精确。</td><td class="fixed">要想办法，级数展开成这样的一个形式，把它展开，级数展开这里面要写对，这里面要写对，这后面才能写对，所以这时候你发现什么？级数展开全在展开，所以它留数是比较精确的，这个CVNR401，所以它不需要也做得比较精确。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">可转化为$f(z)$在$\infty$点的留数，由于
+$f(z)=\frac{1}{z^3(1+\frac{1}{z^2})(1+\frac{2}{z^2})}$
+$=\frac{1}{z^3}(1-\frac{1}{z^2}+\frac{1}{z^4}-\cdots)(1-\frac{2}{z^2}+\frac{4}{z^4}-\cdots)$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>216</td><td>7111.5s</td><td class="raw">其實你不引用這個概念也可以,你不引用這個吳宣言做流觸的話,我們知道這積分計算之後形式不一樣,二還是一乎一,你不引用這個吳宣言做流觸,也行,放棄,所以這就是墮網展開式的一個應募。</td><td class="fixed">其实你不引用这个概念也可以，你不引用这个无穷远点留数的话，我们知道这积分计算之后形式不一样，二还是一，你不引用这个无穷远点留数，也行，放弃，所以这就是洛朗展开式的一个应用。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>217</td><td>7170.0s</td><td class="raw">是属于很高端的一个章节</td><td class="fixed">是属于很高端的一个章节 </td><td>unchanged</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>218</td><td>7174.0s</td><td class="raw">我之前发行的发言就是说</td><td class="fixed">我之前发行的发言就是说 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>219</td><td>7176.0s</td><td class="raw">黎曼数学工学</td><td class="fixed">黎曼数学工学 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>220</td><td>7178.0s</td><td class="raw">黎曼数学大数学</td><td class="fixed">黎曼数学大数学 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>221</td><td>7180.0s</td><td class="raw">它的影响至今还在</td><td class="fixed">它的影响至今还在 </td><td>unchanged</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="board"><td>222</td><td>7182.0s</td><td class="raw">它这个现代数学</td><td class="fixed">可转化为\(f(z)\)在\(\infty\)点的留数，由于 <span class="badge board">投影</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>223</td><td>7184.0s</td><td class="raw">产生了失业的影响</td><td class="fixed">产生了失业的影响 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="board"><td>224</td><td>7186.0s</td><td class="raw">它一辈子就这么几篇文章</td><td class="fixed">由\(\text{Res}(f(z),\infty)=-1\)，所以 <span class="badge board">投影</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>225</td><td>7188.0s</td><td class="raw">十几篇不是几篇</td><td class="fixed">十几篇不是几篇 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>226</td><td>7190.0s</td><td class="raw">但每一篇都开放了以后</td><td class="fixed">它这个现代数学 <span class="badge">不确定</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>227</td><td>7192.0s</td><td class="raw">这个共产力太厉害了</td><td class="fixed">产生了失业的影响 <span class="badge">不确定</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>228</td><td>7198.6s</td><td class="raw">黎曼数学</td><td class="fixed">黎曼数学 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>229</td><td>7251.8s</td><td class="raw">我们需要一个小离,对吧</td><td class="fixed">我们需要一个小离,对吧 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="board"><td>230</td><td>7256.9s</td><td class="raw">这个镜头有点正常</td><td class="fixed">由\(\text{Res}(f(z),\infty)=-1\)，所以 <span class="badge board">投影</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="board"><td>231</td><td>7260.0s</td><td class="raw">C,这个其实就是激光控制关系的方式,对吧?</td><td class="fixed">\(\int_{|z|=4}(z^2+1)(z^2+2)dz=2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\) <span class="badge board">投影</span></td><td>changed</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>232</td><td>7269.0s</td><td class="raw">那么这个时候</td><td class="fixed">那么这个时候 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="same" data-changed="0" data-source="asr"><td>233</td><td>7290.0s</td><td class="raw">其实这个办法是你们前几届学生自己去发现,自己去动的,当然这只是个技巧,它就是在你自己的学习里面,你注意一下,这上面的话,虽然你也是它的起点,它其实是一个可去起点,可去起点的话直接用科技结构工具。</td><td class="fixed">其实这个办法是你们前几届学生自己去发现,自己去动的,当然这只是个技巧,它就是在你自己的学习里面,你注意一下,这上面的话,虽然你也是它的起点,它其实是一个可去起点,可去起点的话直接用科技结构工具。 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">可转化为\(f(z)\)在\(\infty\)点的留数，由于
+\[
+f(z)=\frac{1}{z(1+\frac{1}{z^2})(1+\frac{2}{z^2})}
+=\frac{1}{z}(1-\frac{1}{z^2}+\cdots)(1-\frac{2}{z^2}+\cdots)
+=\frac{1}{z}(1-\frac{3}{z^2}+\cdots)
+\]
+由\(\text{Res}(f(z),\infty)=-1\)，所以
+\[
+\begin{aligned}
+\int_{|z|=4}(z^2+1)(z^2+2)dz &amp;= 2\pi i\sum_{n=0}^{5}\text{Res}(f(z),z_i)\\
+&amp;= 2\pi i(-\text{Res}(f(z),\infty))\\
+&amp;= 2\pi i.
+\end{aligned}
+\]</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>234</td><td>7350.0s</td><td class="raw">这一级等于什么?等于上一平方最危机的平方,是一步最不得已,不得已是什么?最不得已是什么?这是极限是吧?上一平方,这级是不是一啊?</td><td class="fixed">这一项等于什么？等于上一平方最……的平方，是一步最不得已，不得已是什么？最不得已是什么？这是极限是吧？上一平方，这级是不是一啊？ <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>235</td><td>7381.3s</td><td class="raw">极限11,对吧?对啊,这个极限11,对吧?是吧?是这样。</td><td class="fixed">极限是1，对吧？对啊，这个极限是1，对吧？是吧？是这样。 <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>236</td><td>7391.7s</td><td class="raw">那么这个积分,这是个解析法,怎么解析?对吧?</td><td class="fixed">那么这个积分，这是个解析法，怎么解析？对吧？ <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>237</td><td>7396.7s</td><td class="raw">我接着在讲,你补充定义的时候,就是解析法,你这个积分得出,你这个积分就得出。</td><td class="fixed">我接着在讲，你补充定义的时候，就是解析法，你这个积分得出，你这个积分就得出。 <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>238</td><td>7406.1s</td><td class="raw">11,是吧?因为它在积分点点的时候就得出。</td><td class="fixed">是1，是吧？因为它在积分点点的时候就得出。 <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>239</td><td>7411.2s</td><td class="raw">你的C是在圓周圍,很激進、激烈</td><td class="fixed">你的C是在圆周围，很激进、激烈 <span class="badge">不确定</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="board"><td>240</td><td>7419.6s</td><td class="raw">這兩個算準的,因為進步點你會說它算準的</td><td class="fixed">思考题答案 $2\pi\sin^2 1$. <span class="badge board">投影</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="board"><td>241</td><td>7424.6s</td><td class="raw">而你的C是點不到圓周圍</td><td class="fixed">作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8) <span class="badge board">投影</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="board"><td>242</td><td>7443.9s</td><td class="raw">所以你就试试这个小技巧</td><td class="fixed">放映结束，按Esc退出 <span class="badge board">投影</span></td><td>changed</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="same" data-changed="0" data-source="asr"><td>243</td><td>7445.9s</td><td class="raw">小技巧</td><td class="fixed">小技巧 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="same" data-changed="0" data-source="asr"><td>244</td><td>7447.9s</td><td class="raw">你算这个积分</td><td class="fixed">你算这个积分 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="same" data-changed="0" data-source="asr"><td>245</td><td>7456.4s</td><td class="raw">好 这是最终的最终</td><td class="fixed">好 这是最终的最终 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">思考题答案 $2\pi\sin^2 1$.
+作业：P94 1(1)(3)(5) 2(1)(3)(4)(6)(8)
+放映结束，按Esc退出</td></tr><tr class="changed" data-changed="1" data-source="board"><td>246</td><td>7500.0s</td><td class="raw">我说了,我听说过一个叫什么,叫布桥,布桥,布桥,数学物理的方法,布桥,我后面谈了可以用这个词,从基因变化可以看出来是功科的制作者。</td><td class="fixed">数学中常常运用某种变换的手段把复杂问题转化为比较简单的问题。所谓积分变换，就是通过积分运算，把一个函数变成另一个函数的变换，一般是含有参变量α的积分。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>247</td><td>7530.0s</td><td class="raw">讲法实际上就是严格性,不能随意交换顺序,不能随意求老,不能随意敌,但是公科的话这边的话就是,你要太严格的话,你不是一养一个产品,对不对,反而是学生可以产生一个硬法性,它就讲得来就是这样,但你不严格的话,自己心里也够虚,对吧,所以这个要找一个好评核的,好评核,对吧。</td><td class="fixed">讲法实际上就是严格性，不能随意交换顺序，不能随意求导，不能随意积分，但是工科的话这边的话就是，你要太严格的话，你不是一样一个产品，对不对，反而是学生可以产生一个硬法性，它就讲得来就是这样，但你不严格的话，自己心里也够虚，对吧，所以这个要找一个好评核的，好评核，对吧。 <span class="badge">不确定</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分</td></tr><tr class="changed" data-changed="1" data-source="board"><td>248</td><td>7590.0s</td><td class="raw">所谓的积分变换,就是通过积分运转把一个函数变成另外一个函数的变换,一般是含有三分变量二的积分。</td><td class="fixed">所谓积分变换，就是通过积分运算，把一个函数变成另一个函数的变换，一般是含有参变量α的积分。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分</td></tr><tr class="changed" data-changed="1" data-source="board"><td>249</td><td>7601.7s</td><td class="raw">我们现在回到十函数,我们忘掉了十函数,我们回到十函数。</td><td class="fixed">数学中常常运用某种变换的手段把复杂问题转化为比较简单的问题。所谓积分变换，就是通过积分运算，把一个函数变成另一个函数的变换，一般是含有参变量α的积分。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分</td></tr><tr class="changed" data-changed="1" data-source="board"><td>250</td><td>7609.2s</td><td class="raw">回到四分,积分变换就是把一个函数变成另一个函数变换,一般还有含三分二的积分。</td><td class="fixed">数学中常常运用某种变换的手段把复杂问题转化为比较简单的问题. 所谓积分变换,就是通过积分运算,把一个函数变成另一个函数的变换,一般是含有参变量$\alpha$的积分 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>251</td><td>7618.2s</td><td class="raw">阿彌陀佛</td><td class="fixed">阿弥陀佛 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>252</td><td>7621.0s</td><td class="raw">L,R,A,B,L,T,K,T,R,B,E</td><td class="fixed">$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$ <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>253</td><td>7626.5s</td><td class="raw">K,T,R,B,E是一個二延遲函數</td><td class="fixed">$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$ <span class="badge">不确定</span> <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>254</td><td>7630.7s</td><td class="raw">二延遲函數,它是一個T,R,B,E</td><td class="fixed">$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$ <span class="badge">不确定</span> <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>255</td><td>7634.6s</td><td class="raw">你給我一個Y,T的遲函數,L,T</td><td class="fixed">$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$ <span class="badge">不确定</span> <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>256</td><td>7638.5s</td><td class="raw">通過這個基分之後</td><td class="fixed">数学中常常运用某种变换的手段把复杂问题转化为比较简单的问题。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>257</td><td>7641.3s</td><td class="raw">這個T做基分之後</td><td class="fixed">所谓积分变换，就是通过积分运算，把一个函数变成另一个函数的变换，一般是含有参变量α的积分。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>258</td><td>7643.2s</td><td class="raw">就得到了一個Y,R,B的函數</td><td class="fixed">F(α)=∫_a^b f(t)K(t,α)dt <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>259</td><td>7646.1s</td><td class="raw">這叫大函數</td><td class="fixed">通过这个积分之后，就得到了一个关于α的函数，这叫大函数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>260</td><td>7648.9s</td><td class="raw">所以你可以會想</td><td class="fixed">所以你可以会想，这就是积分变换。 <span class="badge">不确定</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="same" data-changed="0" data-source="asr"><td>261</td><td>7650.1s</td><td class="raw">这就是积分变化</td><td class="fixed">这就是积分变化 <span class="badge">不确定</span></td><td>unchanged</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>262</td><td>7655.1s</td><td class="raw">这就是积分变化</td><td class="fixed">这就是积分变换。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>263</td><td>7657.1s</td><td class="raw">那么这个KDR法是一个确定的二氧化</td><td class="fixed">其中 $K(t,\alpha)$ 是一个确定的二元函数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换,一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_{a}^{b} f(t)K(t,\alpha)dt$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>264</td><td>7671.5s</td><td class="raw">称为积分变化核</td><td class="fixed">其中$K(t,\alpha)$是一个确定的二元函数，称为积分变换的核。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换, 一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_a^b f(t)K(t,\alpha)dt.$$
+
+其中$K(t,\alpha)$是一个确定的二元函数,称为积分变换的核.
+选取不同的积分域和变换核, 就得到不同的积分变换.
+我们只学习最常用的两种积分变换: Fourier变换和
+Laplace变换.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>265</td><td>7673.5s</td><td class="raw">核,核无限核</td><td class="fixed">其中$K(t,\alpha)$是一个确定的二元函数，称为积分变换的核。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换, 一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_a^b f(t)K(t,\alpha)dt.$$
+
+其中$K(t,\alpha)$是一个确定的二元函数,称为积分变换的核.
+选取不同的积分域和变换核, 就得到不同的积分变换.
+我们只学习最常用的两种积分变换: Fourier变换和
+Laplace变换.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>266</td><td>7675.5s</td><td class="raw">选取不同的积分域和变化核</td><td class="fixed">选取不同的积分域和变换核，就得到不同的积分变换。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换, 一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_a^b f(t)K(t,\alpha)dt.$$
+
+其中$K(t,\alpha)$是一个确定的二元函数,称为积分变换的核.
+选取不同的积分域和变换核, 就得到不同的积分变换.
+我们只学习最常用的两种积分变换: Fourier变换和
+Laplace变换.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>267</td><td>7680.0s</td><td class="raw">这个积分域是贝勒帝的积分,变化合是二元十,就得到不同的积分变化,核华是威亚,但是得到了变化的成绩,我们只需常用这种变化,傅立业变化和拉巴斯变化,这都是老人家做的,特别是拉巴斯。</td><td class="fixed">我们只学习最常用的两种积分变换：Fourier变换和Laplace变换。 <span class="badge board">投影</span></td><td>changed</td><td class="board">数学中常常运用某种变换的手段把复杂问题转化为
+比较简单的问题. 所谓积分变换,就是通过积分运算,
+把一个函数变成另一个函数的变换, 一般是含有参变
+量$\alpha$的积分
+
+$$F(\alpha)=\int_a^b f(t)K(t,\alpha)dt.$$
+
+其中$K(t,\alpha)$是一个确定的二元函数,称为积分变换的核.
+选取不同的积分域和变换核, 就得到不同的积分变换.
+我们只学习最常用的两种积分变换: Fourier变换和
+Laplace变换.</td></tr><tr class="changed" data-changed="1" data-source="board"><td>268</td><td>7890.0s</td><td class="raw">它对T都比较重要,互补生生的,算了,两倍的话应该是紧的,它是一个偶然,对不对?</td><td class="fixed">例 计算 \(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt\) （\(\beta &gt; 0, \omega\) 为实常数） <span class="badge board">投影</span></td><td>changed</td><td class="board">例 计算 \(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt\) （\(\beta &gt; 0, \omega\) 为实常数）
+
+\(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt = 2 \lim_{R \to +\infty} \int_{0}^{R} e^{(\beta + i\omega)t} dt\)
+
+\(= 2 \lim_{R \to +\infty} \frac{1}{\beta + i\omega} e^{(\beta + i\omega)t} \bigg|_{0}^{R}\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>269</td><td>7899.5s</td><td class="raw">所以两倍的DVMR区域无穷,你达到1个負,贝尔加埃尔的2T,对不对?</td><td class="fixed">\(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt = 2 \lim_{R \to +\infty} \int_{0}^{R} e^{(\beta + i\omega)t} dt\) <span class="badge board">投影</span></td><td>changed</td><td class="board">例 计算 \(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt\) （\(\beta &gt; 0, \omega\) 为实常数）
+
+\(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt = 2 \lim_{R \to +\infty} \int_{0}^{R} e^{(\beta + i\omega)t} dt\)
+
+\(= 2 \lim_{R \to +\infty} \frac{1}{\beta + i\omega} e^{(\beta + i\omega)t} \bigg|_{0}^{R}\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>270</td><td>7905.2s</td><td class="raw">然后往这里算一算,这负的贝尔加埃尔大概不等于1个负,贝尔加埃尔的2T,对不对?</td><td class="fixed">\(= 2 \lim_{R \to +\infty} \frac{1}{\beta + i\omega} e^{(\beta + i\omega)t} \bigg|_{0}^{R}\) <span class="badge board">投影</span></td><td>changed</td><td class="board">例 计算 \(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt\) （\(\beta &gt; 0, \omega\) 为实常数）
+
+\(\int_{-\infty}^{+\infty} e^{(\beta + i\omega)t} dt = 2 \lim_{R \to +\infty} \int_{0}^{R} e^{(\beta + i\omega)t} dt\)
+
+\(= 2 \lim_{R \to +\infty} \frac{1}{\beta + i\omega} e^{(\beta + i\omega)t} \bigg|_{0}^{R}\)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>271</td><td>7915.5s</td><td class="raw">已经到了,所以这里面</td><td class="fixed">已经到了,所以这里面 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例 计算 \(\int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt \quad (\beta&lt;0,\ \omega \text{为实常数})\)
+
+\(\int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt = 2\lim_{R\to+\infty}\int_{0}^{R} e^{(\beta+i\omega)t} dt\)
+
+\(= 2\lim_{R\to+\infty} \frac{1}{\beta+i\omega} e^{(\beta+i\omega)R}\)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>272</td><td>7921.4s</td><td class="raw">有个问题,就是命大去不去,去胜去,要一的复杂地,一的什么?复杂地的地。</td><td class="fixed">例 计算 \int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt \quad (\beta&gt;0,\ \omega为实常数) <span class="badge board">投影</span></td><td>changed</td><td class="board">例 计算 \int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt \quad (\beta&gt;0,\ \omega为实常数)
+
+\int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt = 2\lim_{R\to+\infty}\int_{0}^{R} e^{(\beta+i\omega)t} dt
+
+= 2\lim_{R\to+\infty}\frac{1}{\beta+i\omega} e^{(\beta+i\omega)R}
+
+= \frac{2}{\beta+i\omega}</td></tr><tr class="same" data-changed="0" data-source="asr"><td>273</td><td>7982.7s</td><td class="raw">鋪列一個樣子</td><td class="fixed">铺列一个样子 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">例 计算 \int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt \quad (\beta&gt;0,\ \omega为实常数)
+
+\int_{-\infty}^{+\infty} e^{(\beta+i\omega)t} dt = 2\lim_{R\to+\infty}\int_{0}^{R} e^{(\beta+i\omega)t} dt
+
+= 2\lim_{R\to+\infty}\frac{1}{\beta+i\omega} e^{(\beta+i\omega)R}
+
+= \frac{2}{\beta+i\omega}</td></tr><tr class="changed" data-changed="1" data-source="board"><td>274</td><td>7985.7s</td><td class="raw">一 鋪列極速</td><td class="fixed">一、Fourier级数 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>275</td><td>7988.7s</td><td class="raw">學過鋪列極速的請舉手</td><td class="fixed">学过Fourier级数的请举手 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>276</td><td>7996.0s</td><td class="raw">沒有 學沒學過</td><td class="fixed">没有，学没学过？ <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>277</td><td>8003.5s</td><td class="raw">我看這速成三是吧</td><td class="fixed">我看这是数分三是吧 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>278</td><td>8006.5s</td><td class="raw">叫速成三步</td><td class="fixed">叫数分三吧 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>279</td><td>8010.0s</td><td class="raw">什么?进阶,下一阶就有了,大家下一阶。你们是数分一、数分二还是数分进阶?</td><td class="fixed">什么？进阶，下一阶就有了，大家下一阶。你们是数分一、数分二还是数分进阶？ <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>280</td><td>8018.1s</td><td class="raw">一二是B小,然后数分一是B小。</td><td class="fixed">一、Fourier级数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>281</td><td>8022.5s</td><td class="raw">这个是程序修改本数量,该表、程序修改本数量都要下一阶阶段,然后程序修改本数量都要下一阶阶段,它也下一阶阶段套平。</td><td class="fixed">通过数学分析的学习知道，一个以T为周期的函数f_T(t)，如果在[-T/2,T/2]上满足Dirichlet条件： <span class="badge board">投影</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>282</td><td>8035.8s</td><td class="raw">我发现了我给你们的参考说明其实最重要的应该还是</td><td class="fixed">即函数在[-T/2,T/2]上满足：1.连续或只有有限个间断点；2.只有有限个极值点。 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>283</td><td>8070.4s</td><td class="raw">本質上是用多項式來逼近牌序</td><td class="fixed">本质上是用多项式来逼近函数。 <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>284</td><td>8078.4s</td><td class="raw">用多項式來逼近牌序</td><td class="fixed">用多项式来逼近函数。 <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>285</td><td>8081.4s</td><td class="raw">多項式大概是進、進平方、進四方、進三方、進二方</td><td class="fixed">多项式大概是进、进平方、进四方、进三方、进二方。 <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>286</td><td>8093.4s</td><td class="raw">這是我們舉面的</td><td class="fixed">这是我们举的例子。 <span class="badge">不确定</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>287</td><td>8100.0s</td><td class="raw">我们实的函数里面是用了什么?是用H平方,这个是泰国的函数,从它来去规定函数,因为这些函数比较简单,那么其实还有另外一些简单的函数,也可以去规定函数,对吧,那也就是什么?就是Sine函数。</td><td class="fixed">我们实变函数里面是用了什么？是用L²，这个是可测函数，从它来定义函数，因为这些函数比较简单。那么其实还有另外一些简单的函数，也可以去定义函数，对吧？那也就是什么？就是三角函数。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数f_T(t)，如果在[-\frac{T}{2},\frac{T}{2}]上满足Dirichlet条件：（即函数在[-\frac{T}{2},\frac{T}{2}]上满足
+1.连续或只有有限个间断点；2.只有有限个极值点）
+那么在[-\frac{T}{2},\frac{T}{2}]上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="board"><td>288</td><td>8190.0s</td><td class="raw">对不对,所以你要展开他们的和的话,你首先必须是中期,对吧,所以这个方面是比较合格的,因为它本身是一样的,对吧,你如果,比如说我这个arex,an cosine,nx,加到b,sin,nx,</td><td class="fixed">一个以T为周期的函数$f_T(t)$，如果在$\left[-\frac{T}{2},\frac{T}{2}\right]$上满足Dirichlet条件，那么在$\left[-\frac{T}{2},\frac{T}{2}\right]$上就可以展成Fourier级数。 <span class="badge board">投影</span></td><td>changed</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数$f_T(t)$，如果在$\left[-\frac{T}{2},\frac{T}{2}\right]$
+上满足Dirichlet条件：（即函数在$\left[-\frac{T}{2},\frac{T}{2}\right]$上满足
+1.连续或只有有限个间断点；2.只有有限个极值点），
+那么在$\left[-\frac{T}{2},\frac{T}{2}\right]$上就可以展成Fourier级数。</td></tr><tr class="same" data-changed="0" data-source="asr"><td>289</td><td>8310.0s</td><td class="raw">连续获得只有宪哥第一位奖品</td><td class="fixed">连续获得只有宪哥第一位奖品 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">一、Fourier级数
+通过数学分析的学习知道，
+一个以T为周期的函数$f_T(t)$，如果在$\left[-\frac{T}{2},\frac{T}{2}\right]$
+上满足Dirichlet条件：（即函数在$\left[-\frac{T}{2},\frac{T}{2}\right]$上满足
+1.连续或只有有限个间断点；2.只有有限个极值点），
+那么在$\left[-\frac{T}{2},\frac{T}{2}\right]$上就可以展成Fourier级数。</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>290</td><td>8460.2s</td><td class="raw">Bn都可以转转</td><td class="fixed">$b_n$ 都可以算。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>291</td><td>8463.9s</td><td class="raw">A0的话给2%的QRMT到2%的LTT</td><td class="fixed">$a_0$ 的话是 $\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt$。 <span class="badge board">投影</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>292</td><td>8471.8s</td><td class="raw">A0的话给2%的QRMT到2%的LTT</td><td class="fixed">$a_0$ 的话是 $\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt$。 <span class="badge board">投影</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>293</td><td>8478.9s</td><td class="raw">Bn的话给2%的LTT到2%的LTT</td><td class="fixed">$b_n$ 的话是 $\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt$。 <span class="badge board">投影</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>294</td><td>8487.3s</td><td class="raw">这说法非常好说</td><td class="fixed">这个说法非常好。 <span class="badge">不确定</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="inferred"><td>295</td><td>8520.3s</td><td class="raw">那么这个右边的话,我复列几乎,复列几乎,一样的。这整个的等式的话,复列展开式。</td><td class="fixed">那么右边的话，就是傅里叶级数，整个等式就是傅里叶展开式。 <span class="badge">不确定</span> <span class="badge infer">推理</span></td><td>changed</td><td class="board">在 $f_T(t)$ 的连续点处，级数的三角形式为
+
+$$f_T(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos n\omega t+b_n\sin n\omega t),$$
+
+其中
+
+$$\omega=\frac{2\pi}{T},\qquad a_0=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)dt,$$
+
+$$a_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\cos n\omega tdt\quad(n=1,2,\cdots),$$
+
+$$b_n=\frac{2}{T}\int_{-\frac{T}{2}}^{\frac{T}{2}}f_T(t)\sin n\omega tdt\quad(n=1,2,\cdots),$$</td></tr><tr class="changed" data-changed="1" data-source="board"><td>296</td><td>8640.1s</td><td class="raw">C的过程的话,20年之内M将I变成G和D,这MTG变成I和D。</td><td class="fixed">\frac{1}{l}\int_{-\frac{l}{2}}^{\frac{l}{2}}f_{1}(t)[\cos n\omega t - i\sin n\omega t]dt = \frac{1}{l}\int_{-\frac{l}{2}}^{\frac{l}{2}}f_{1}(t)e^{-in\omega t}dt \quad (n=1,2,3,\cdots), <span class="badge board">投影</span></td><td>changed</td><td class="board">\frac{1}{l}\int_{-\frac{l}{2}}^{\frac{l}{2}}f_{1}(t)[\cos n\omega t - i\sin n\omega t]dt
+
+= \frac{1}{l}\int_{-\frac{l}{2}}^{\frac{l}{2}}f_{1}(t)e^{-in\omega t}dt \quad (n=1,2,3,\cdots),
+
+c_{-n}=\frac{a_{n}+ib_{n}}{2}=\frac{1}{l}\int_{-\frac{l}{2}}^{\frac{l}{2}}f_{1}(t)e^{in\omega t}dt \quad (1)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>297</td><td>8646.1s</td><td class="raw">合体为一个数据。</td><td class="fixed">合体为一个数据。 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+= \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>298</td><td>8651.6s</td><td class="raw">所以,废异的处备词就是这样的形式。</td><td class="fixed">则Fourier级数可以写为 <span class="badge board">投影</span></td><td>changed</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+= \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="changed" data-changed="1" data-source="board"><td>299</td><td>8653.6s</td><td class="raw">MTG也就是C0加上C1,N0变成CNB的I和D,</td><td class="fixed">f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t}, <span class="badge board">投影</span></td><td>changed</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+= \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>300</td><td>8659.6s</td><td class="raw">将C的过程变成副I和D。</td><td class="fixed">将C的过程变成副I和D。 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+= \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="same" data-changed="0" data-source="asr"><td>301</td><td>8661.6s</td><td class="raw">也就是C1N0变成CNB的I和D。</td><td class="fixed">也就是C1N0变成CNB的I和D。 <span class="badge">不确定</span></td><td>rejected_length</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{\infty} \left| c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right| = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+= \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>302</td><td>8666.6s</td><td class="raw">然后这CN的话,</td><td class="fixed">然后这 c_n 的话， </td><td>changed</td><td class="board">c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)
+
+则Fourier级数可以写为
+
+f_T(t) = c_0 + \sum_{n=1}^{+\infty} \left[ c_n e^{in\omega t} + c_{-n} e^{-in\omega t} \right] = \sum_{n=-\infty}^{+\infty} c_n e^{in\omega t},
+
+c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f_T(t) e^{-in\omega t} dt \quad (n = 0, \pm 1, \pm 2, \cdots)</td></tr><tr class="changed" data-changed="1" data-source="asr"><td>303</td><td>8730.8s</td><td class="raw">难度我还算可以,我还建议大家预习一下,你不预习的话,你下个课就知道我听不懂,反正你自己预习就知道,这很不简单,很容易,好,把书看了以后,晚上就试试看就行,好,这一圈就到这里了。</td><td class="fixed">难度我还算可以，我还建议大家预习一下。你不预习的话，你下节课就知道听不懂。反正你自己预习就知道，这很不简单，很容易。好，把书看了以后，晚上就试试看就行。好，这一圈就到这里了。 <span class="badge">不确定</span></td><td>changed</td><td class="board">（图片中无可辨认的中文字、公式或符号；仅见 Windows 桌面图标与窗口界面，文字过小且模糊，无法逐字转录。）</td></tr></tbody></table>
+<script>const box=document.getElementById('onlyChanged');box.addEventListener('change',()=>{for(const tr of document.querySelectorAll('#rows tr')){tr.style.display=box.checked&&tr.dataset.changed==='0'?'none':'';}});</script>
+</body></html>

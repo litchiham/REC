@@ -1,0 +1,38 @@
+# Credentials / local session (NEVER commit)
+**/tmp-test-keys*
+**/tmp-test-keys*.md
+**/spoc_session.json
+**/cookies.txt
+**/*.cookie
+**/spoc.config.json
+**/.env
+**/.env.*
+**/refresh_token*
+**/抓包/
+
+# Runtime data
+REC Studio/data/
+REC Studio Lite/data/courses/
+REC Studio Lite/data/_speed_test/
+REC Library/prototype/*.jsonl
+REC Library/prototype/material-export-test.html
+REC Library/prototype/*.png
+
+# Build / cache
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+**/node_modules/
+**/dist/
+**/build/
+**/.vscode/
+**/.idea/
+
+# Generated / temporary
+*.part
+*.tmp-*
+*.log
+REC Studio Lite/*.png
